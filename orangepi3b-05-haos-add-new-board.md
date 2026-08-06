@@ -164,7 +164,7 @@ mkdir -p buildroot-external/board/rockchips/rk3566_orangepi3b/patches
 
 ### 2.2 创建 defconfig
 
-路径：`buildroot-external/configs/orangepi3b_defconfig`
+路径：`buildroot-external/configs/rk3566_orangepi3b_defconfig`
 
 以 `odroid_m1s_defconfig` 为基础，需要修改的配置项：
 
@@ -204,15 +204,15 @@ mkdir -p buildroot-external/board/rockchips/rk3566_orangepi3b/patches
 ```bash
 # 容器内编译
 ./scripts/enter.sh
-make orangepi3b
+make rk3566_orangepi3b
 
 # 或宿主机直接编译（需已配置好环境）
-make orangepi3b
+make rk3566_orangepi3b
 ```
 
 构建产物（位于 `output/images/`）：
-- `haos_orangepi3b-17.1.img.xz` — xz 压缩磁盘镜像，使用 balenaEtcher 烧录 SD 卡
-- `haos_orangepi3b-17.1.raucb` — RAUC OTA 更新包
+- `haos_rk3566-orangepi3b-17.1.img.xz` — xz 压缩磁盘镜像，使用 balenaEtcher 烧录 SD 卡
+- `haos_rk3566-orangepi3b-17.1.raucb` — RAUC OTA 更新包
 
 ---
 

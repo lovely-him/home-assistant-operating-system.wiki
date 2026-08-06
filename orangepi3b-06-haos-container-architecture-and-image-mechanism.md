@@ -156,7 +156,7 @@ Machine type 在构建时和运行时分别由不同的配置项控制，作用�
 
 ### 4.1 构建时：BR2_PACKAGE_HASSIO_MACHINE
 
-定义在 defconfig 文件中（如 `orangepi3b_defconfig:164`）。
+定义在 defconfig 文件中（如 `rk3566_orangepi3b_defconfig:164`）。
 
 作用：`hassio.mk:33` 将此值传给 `fetch-container-image.sh` 的 `$2` 参数，用于替换镜像名模板中的 `{machine}` 占位符，从 ghcr.io 拉取容器镜像。
 

@@ -18,7 +18,7 @@ git submodule update --init
 
 ```bash
 # 容器内
-make rock2a
+make rk3528a_rock2a
 ```
 
 首次构建耗时约 2–3 小时（需要下载工具链、编译 Buildroot 组件）。后续增量构建（仅重新编译内核和 aic8800）约 10–20 分钟。
@@ -29,8 +29,8 @@ make rock2a
 
 | 文件 | 说明 |
 |------|------|
-| `haos_rock2a-17.1.img.xz` | 主要刷写镜像（xz 压缩后约 300MB） |
-| `haos_rock2a-17.1.raucb` | OTA 更新包（RAUC bundle） |
+| `haos_rk3528a-rock2a-17.1.img.xz` | 主要刷写镜像（xz 压缩后约 300MB） |
+| `haos_rk3528a-rock2a-17.1.raucb` | OTA 更新包（RAUC bundle） |
 | `rk3528-rock-2a.dtb` | 编译后的设备树 blob |
 | `spl.img` | SPL + DDR init TPL + U-Boot（合并为 RK3528 引导镜像） |
 | `rootfs.erofs` | 只读根文件系统（EROFS + LZ4HC 12） |
@@ -160,10 +160,10 @@ HAOS 安装目标为 SD 卡（`/dev/mmcblk0`）。从 RadxaOS 或任何 Linux �
 
 ```bash
 # 从已下载的镜像文件刷写
-xz -dc haos_rock2a-17.1.img.xz | dd of=/dev/mmcblk0 bs=4M status=progress conv=fsync
+xz -dc haos_rk3528a-rock2a-17.1.img.xz | dd of=/dev/mmcblk0 bs=4M status=progress conv=fsync
 
 # 或（若已解压）
-dd if=haos_rock2a-17.1.img of=/dev/mmcblk0 bs=4M status=progress conv=fsync
+dd if=haos_rk3528a-rock2a-17.1.img of=/dev/mmcblk0 bs=4M status=progress conv=fsync
 ```
 
 **注意**：设备路径取决于当前系统使用的存储设备分配。`/dev/mmcblk0` 通常是 SD 卡槽。刷写前用 `lsblk` 确认目标设备。

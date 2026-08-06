@@ -29,7 +29,7 @@
 |------|------|---------|------------|
 | 01 | [01_haos_and_rock3c_overview.md](rock3c-01-haos-and-rock3c-overview) | HAOS 架构是什么？Rock3C 有哪些硬件？移植要完成什么目标？ | `buildroot-external/meta` |
 | 02 | [02_buildroot_br2_external.md](rock3c-02-buildroot-br2-external) | Buildroot 如何工作？BR2_EXTERNAL 目录规范是什么？各子目录职责是什么？ | `external.desc`, `external.mk`, `Config.in` |
-| 03 | [03_defconfig_analysis.md](rock3c-03-defconfig-analysis) | `rock3c_defconfig` 每一组选项是什么意思？ | `configs/rock3c_defconfig` |
+| 03 | [03_defconfig_analysis.md](rock3c-03-defconfig-analysis) | `rk3566_rock3c_defconfig` 每一组选项是什么意思？ | `configs/rk3566_rock3c_defconfig` |
 | 04 | [04_rk3566_boot_chain.md](rock3c-04-rk3566-boot-chain) | RK3566 从上电到 U-Boot 经历了哪些阶段？`u-boot-rockchip.bin` 是如何构成的？ | `board/rockchips/rk3566_rock3c/image-spl-spl.cfg`, `partition-spl-spl.cfg` |
 | 05 | [05_uboot_boot_script.md](rock3c-05-uboot-boot-script) | U-Boot 启动脚本如何实现 A/B 槽位切换？ | `board/rockchips/rk3566_rock3c/uboot-boot.ush`, `bootloader/uboot.config` |
 | 06 | [06_device_tree.md](rock3c-06-device-tree) | 设备树是什么？`rk3566-rock-3c.dts` 中哪些节点决定了以太网 / WiFi / 蓝牙 / USB？ | `arch/arm64/boot/dts/rockchip/rk3566-rock-3c.dts` |
@@ -82,7 +82,7 @@ Rock3C 调试串口引脚（40Pin GPIO，详见第12章）：
 | **HAOS** | Home Assistant Operating System，本项目构建的嵌入式 Linux 系统 | 第01章 |
 | **Buildroot** | 嵌入式 Linux 构建系统，通过 Makefile + Kconfig 自动化交叉编译 | 第02章 |
 | **BR2_EXTERNAL** | Buildroot 外部扩展机制，允许在 `buildroot/` 子模块外添加板级配置和包 | 第02章 |
-| **defconfig** | Buildroot 精简配置文件，只保存非默认值；用 `make rock3c` 等目标加载 | 第03章 |
+| **defconfig** | Buildroot 精简配置文件，只保存非默认值；用 `make rk3566_rock3c` 等目标加载 | 第03章 |
 | **SPL** | Secondary Program Loader，U-Boot 第一级引导，负责初始化 DRAM 并加载 U-Boot proper | 第04章 |
 | **ATF BL31** | ARM Trusted Firmware BL31，在 EL3 安全异常级别运行，提供 PSCI 电源管理服务 | 第04章 |
 | **u-boot-rockchip.bin** | Rockchip 打包格式，包含 TPL + SPL + ATF + U-Boot proper 的组合镜像 | 第04章 |

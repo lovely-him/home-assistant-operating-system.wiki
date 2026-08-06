@@ -247,7 +247,7 @@ HAOS 维护三类证书：
 以下是执行一次完整 OTA 的事件序列（以当前运行槽 A，更新到槽 B 为例）：
 
 ```
-1. HA Supervisor 调用 RAUC：rauc install haos_rock3c-17.2.raucb
+1. HA Supervisor 调用 RAUC：rauc install haos_rk3566-rock3c-17.2.raucb
 2. RAUC 验证签名（openssl verify 使用 /etc/rauc/keyring.pem）
 3. RAUC 执行 install-check 钩子（验证 compatible 字段）
 4. RAUC 执行 [image.spl] slot-install → install_spl()

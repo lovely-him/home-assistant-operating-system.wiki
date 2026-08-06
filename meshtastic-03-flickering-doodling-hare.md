@@ -12,7 +12,7 @@ Orange Pi 3B + Waveshare SX1262 HAT 的 Meshtastic 集成已完成阶段一（x8
 |------|---------|
 | 修改 | `buildroot-external/board/rockchips/rk3566_orangepi3b/kernel.config` |
 | 创建 | `buildroot-external/board/rockchips/rk3566_orangepi3b/patches/linux/0001-arm64-dts-rockchip-orangepi-3b-Enable-SPI3-and-UART7-for-Meshtastic.patch` |
-| 修改 | `buildroot-external/configs/orangepi3b_defconfig` |
+| 修改 | `buildroot-external/configs/rk3566_orangepi3b_defconfig` |
 | 创建 | `buildroot-external/board/rockchips/rk3566_orangepi3b/rootfs-overlay/etc/meshtasticd/config.yaml` |
 
 ---
@@ -49,7 +49,7 @@ RK3566 的 `rk356x.dtsi` 中 SPI3 节点（地址 0xfe640000）和 UART7 节点�
 
 ### 2b. 修改 defconfig 添加板级 patch 目录
 
-**修改**: `buildroot-external/configs/orangepi3b_defconfig`
+**修改**: `buildroot-external/configs/rk3566_orangepi3b_defconfig`
 
 在 `BR2_GLOBAL_PATCH_DIR` 中添加板级 patches 目录：
 
@@ -155,7 +155,7 @@ destPin.gpiochip = sourceNode["gpiochip"].as<int>(portduino_config.lora_default_
 ./scripts/enter.sh
 
 # 清理并重新编译 meshtastic 包
-make orangepi3b-config
+make rk3566_orangepi3b-config
 make meshtastic-dirclean
 make meshtastic-rebuild
 

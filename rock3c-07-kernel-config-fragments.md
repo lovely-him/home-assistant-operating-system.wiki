@@ -47,7 +47,7 @@ CONFIG_CPU_FREQ_DEFAULT_GOV_PERFORMANCE=y
 
 ## 7.3 Buildroot 如何调用片段合并
 
-在 `rock3c_defconfig` 中有两处相关配置（第三章已展示完整 defconfig）：
+在 `rk3566_rock3c_defconfig` 中有两处相关配置（第三章已展示完整 defconfig）：
 
 ```kconfig
 BR2_LINUX_KERNEL_CONFIG_USING_FRAGMENT_FILES=y

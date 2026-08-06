@@ -106,7 +106,7 @@ Radxa ROCK 3C 是 Radxa 基于 Rockchip RK3566 SoC 推出的单板计算机。
 ```
 buildroot-external/
 ├── configs/
-│   └── rock3c_defconfig              ← (第03章) 构建配置入口
+│   └── rk3566_rock3c_defconfig              ← (第03章) 构建配置入口
 ├── board/
 │   └── radxa/rock3c/
 │       ├── meta                      ← (第03章) 板级元数据
@@ -140,12 +140,12 @@ buildroot-external/
 
 ## 6. 构建产物
 
-执行 `make rock3c` 完成后，产物位于 `output/images/`：
+执行 `make rk3566_rock3c` 完成后，产物位于 `output/images/`：
 
 ```
 output/images/
-├── haos_rock3c-17.1.img.xz    ← 完整磁盘镜像（xz 压缩，烧录用）
-├── haos_rock3c-17.1.raucb     ← RAUC OTA bundle（在线升级用）
+├── haos_rk3566-rock3c-17.1.img.xz    ← 完整磁盘镜像（xz 压缩，烧录用）
+├── haos_rk3566-rock3c-17.1.raucb     ← RAUC OTA bundle（在线升级用）
 ├── boot.vfat                  ← boot 分区文件系统镜像
 ├── spl.img                    ← U-Boot SPL 组合镜像
 ├── kernel.img                 ← 内核 squashfs 镜像

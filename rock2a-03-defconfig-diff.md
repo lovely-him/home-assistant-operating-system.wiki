@@ -1,6 +1,6 @@
-# 第 03 章：rock2a_defconfig 与 green_defconfig 对比
+# 第 03 章：rk3528a_rock2a_defconfig 与 green_defconfig 对比
 
-`rock2a_defconfig` 以 `green_defconfig` 为模板复制后修改。本章按功能分组列出所有改动行及原因。相同的行不再赘述。
+`rk3528a_rock2a_defconfig` 以 `green_defconfig` 为模板复制后修改。本章按功能分组列出所有改动行及原因。相同的行不再赘述。
 
 ---
 

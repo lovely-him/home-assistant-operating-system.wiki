@@ -120,8 +120,8 @@ buildroot-external/
 ├── busybox.config         ← busybox 工具集的功能选择配置
 │
 ├── configs/               ← 各板子的 defconfig 文件（构建入口）
-│   ├── rock3c_defconfig
-│   └── orangepi3b_defconfig, rpi5_64_defconfig …
+│   ├── rk3566_rock3c_defconfig
+│   └── rk3566_orangepi3b_defconfig, rpi5_64_defconfig …
 │
 ├── board/                 ← 板级特定文件，每块板子一个子目录
 │   └── radxa/rock3c/      ← Rock3C 专用文件
@@ -179,18 +179,18 @@ buildroot-external/
 
 ## 5. 构建触发路径
 
-执行 `make rock3c` 时，Buildroot 的处理路径：
+执行 `make rk3566_rock3c` 时，Buildroot 的处理路径：
 
 ```
-make rock3c
-  → 加载 configs/rock3c_defconfig（通过 BR2_EXTERNAL 扫描到）
+make rk3566_rock3c
+  → 加载 configs/rk3566_rock3c_defconfig（通过 BR2_EXTERNAL 扫描到）
   → 读取所有配置选项（BR2_PACKAGE_AIC8800=y 等）
   → 根据 Config.in 确认包依赖关系
   → 根据 external.mk 获取包构建规则（aic8800.mk）
   → 执行构建：工具链 → 内核 → U-Boot → 各软件包 → rootfs
   → 调用 BR2_ROOTFS_POST_BUILD_SCRIPT（post-build.sh）
   → 调用 BR2_ROOTFS_POST_IMAGE_SCRIPT（post-image.sh）
-  → 生成 output/images/haos_rock3c-17.1.img.xz
+  → 生成 output/images/haos_rk3566-rock3c-17.1.img.xz
 ```
 
 理解这条路径，就掌握了 HAOS 构建系统的骨架。后续章节将逐一展开每个环节。

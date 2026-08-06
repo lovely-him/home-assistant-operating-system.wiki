@@ -368,7 +368,7 @@ source "$BR2_EXTERNAL_HAOS_PATH/package/mypackage/Config.in"
 ### 5. 启用并编译
 
 ```bash
-make orangepi3b_defconfig
+make rk3566_orangepi3b_defconfig
 make menuconfig  # 找到并启用 mypackage
 make mypackage
 ```

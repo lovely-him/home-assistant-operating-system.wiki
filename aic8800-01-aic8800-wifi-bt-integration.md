@@ -306,7 +306,7 @@ source "$BR2_EXTERNAL_HAOS_PATH/package/aic8800/Config.in"
 
 在板级 `defconfig` 中启用第二章定义的包配置项，使其纳入构建目标。
 
-编辑 `buildroot-external/configs/rock3c_defconfig`，追加六行：
+编辑 `buildroot-external/configs/rk3566_rock3c_defconfig`，追加六行：
 
 ```kconfig
 BR2_PACKAGE_AIC8800=y
@@ -324,7 +324,7 @@ BR2_PACKAGE_AIC8800_BT_BAUD="1500000"
 - `BR2_PACKAGE_AIC8800_BT=y`：触发 `AIC8800_INSTALL_BT` hook，安装模板并替换占位符
 - `BR2_PACKAGE_AIC8800_BT_UART_DEV` / `BR2_PACKAGE_AIC8800_BT_BAUD`：Rock 3C 的 UART 参数，注入到模板中
 
-> **注意**：`BR2_PACKAGE_AIC8800_SDIO` 虽然在 `Config.in` 中默认为 `y`，仍需显式写入 `defconfig`，否则 `make rock3c-savedefconfig` 在精简 defconfig 时会将其丢弃，导致下次重新配置时行为不一致。同理，带默认值的字符串选项也需显式写入。
+> **注意**：`BR2_PACKAGE_AIC8800_SDIO` 虽然在 `Config.in` 中默认为 `y`，仍需显式写入 `defconfig`，否则 `make rk3566_rock3c-savedefconfig` 在精简 defconfig 时会将其丢弃，导致下次重新配置时行为不一致。同理，带默认值的字符串选项也需显式写入。
 
 ---
 
@@ -427,7 +427,7 @@ systemd 在首次启动时读取 preset 文件，决定服务是否自动启用�
 make distclean
 
 # 配置并构建
-make rock3c
+make rk3566_rock3c
 ```
 
 若只修改了 `buildroot-external/` 中已有包的内容（如 `.mk` 文件或补丁），无需 `distclean`，可以强制重建特定包：
@@ -457,7 +457,7 @@ ls output/target/usr/lib/systemd/system-preset/70-aic-bluetooth.preset
 
 ### 6.3 RAUC OTA 升级
 
-编译产物 `output/images/haos_rock3c-<version>.raucb` 通过 RAUC 在线升级部署到设备。由于文件较大，不能直接用 `rauc install http://...`（有大小限制），需先下载到 `/mnt/data/`：
+编译产物 `output/images/haos_rk3566-rock3c-<version>.raucb` 通过 RAUC 在线升级部署到设备。由于文件较大，不能直接用 `rauc install http://...`（有大小限制），需先下载到 `/mnt/data/`：
 
 在开发机上启动临时 HTTP 服务：
 ```bash
@@ -468,13 +468,13 @@ python3 -m http.server 8080
 在设备串口终端执行：
 ```bash
 # 下载升级包（替换为实际 IP 和版本号）
-curl -o /mnt/data/haos_rock3c-17.1.raucb http://<dev_machine_ip>:8080/haos_rock3c-17.1.raucb
+curl -o /mnt/data/haos_rk3566-rock3c-17.1.raucb http://<dev_machine_ip>:8080/haos_rk3566-rock3c-17.1.raucb
 
 # 安装
-rauc install /mnt/data/haos_rock3c-17.1.raucb
+rauc install /mnt/data/haos_rk3566-rock3c-17.1.raucb
 
 # 清理并重启
-rm /mnt/data/haos_rock3c-17.1.raucb
+rm /mnt/data/haos_rk3566-rock3c-17.1.raucb
 reboot
 ```
 

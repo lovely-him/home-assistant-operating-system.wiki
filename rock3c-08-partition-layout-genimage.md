@@ -23,12 +23,12 @@ HAOS 的 genimage 配置采用了**模块化嵌套**设计，通过 `include()` 
 ```
 genimage.cfg               ← 主入口（第二次 genimage 运行使用）
 ├── include images-os.cfg      ← 定义 kernel.img 和 overlay.ext4 文件系统镜像
-├── image haos_rock3c-17.1.img
+├── image haos_rk3566-rock3c-17.1.img
 │   ├── include hdimage-hybrid.cfg          ← 声明磁盘类型（Hybrid MBR+GPT）
 │   ├── include partition-spl-spl.cfg       ← SPL 分区（含 U-Boot，不入 GPT 表）
 │   └── include partitions-os-hybrid.cfg   ← 所有 GPT 分区定义
 │       └── include partition-gptboot-hybrid.cfg  ← boot ESP 分区
-└── image haos_rock3c-17.1.raucb
+└── image haos_rk3566-rock3c-17.1.raucb
     └── include image-raucb-spl.cfg         ← RAUC OTA 更新包结构
 
 images-boot.cfg            ← 第一次 genimage 运行使用（单独生成 boot.vfat）
@@ -95,8 +95,8 @@ genimage \
 
 - 使用第一次生成的 `boot.vfat`、`spl.img` 作为输入
 - 同时生成 `kernel.img`（SquashFS 内核）、`overlay.ext4`
-- 组装完整磁盘镜像 `haos_rock3c-17.1.img`
-- 同时生成 RAUC 包 `haos_rock3c-17.1.raucb`
+- 组装完整磁盘镜像 `haos_rk3566-rock3c-17.1.img`
+- 同时生成 RAUC 包 `haos_rk3566-rock3c-17.1.raucb`
 
 两阶段设计的原因：genimage 需要输入文件已就绪，才能将它们写入最终磁盘镜像；而 `boot.vfat` 本身需要先被生成为文件，才能被磁盘镜像引用。
 
@@ -365,8 +365,8 @@ rauc {
 
 **实际输出文件大小**：
 ```
-haos_rock3c-17.1.raucb  187MB    ← 包含所有 OTA 组件（无压缩）
-haos_rock3c-17.1.img.xz 1.1GB   ← 完整磁盘镜像（xz 高比例压缩）
+haos_rk3566-rock3c-17.1.raucb  187MB    ← 包含所有 OTA 组件（无压缩）
+haos_rk3566-rock3c-17.1.img.xz 1.1GB   ← 完整磁盘镜像（xz 高比例压缩）
 ```
 
 ---
@@ -405,8 +405,8 @@ rock3c 磁盘镜像的生成分为两个阶段：
 第二阶段（genimage.cfg）：
   kernel Image         → kernel.img（SquashFS LZO, 14MB）
   rootfs.erofs         → 直接引用
-  以上所有中间文件     → haos_rock3c-17.1.img（3GB 完整磁盘镜像）
-                        + haos_rock3c-17.1.raucb（187MB RAUC 包）
+  以上所有中间文件     → haos_rk3566-rock3c-17.1.img（3GB 完整磁盘镜像）
+                        + haos_rk3566-rock3c-17.1.raucb（187MB RAUC 包）
 ```
 
 磁盘镜像的 9 个分区中，固定 UUID 是 U-Boot 脚本与 genimage 配置之间的**唯一协约**——移植新板卡时，如果修改了分区 UUID，必须同步修改 `uboot-boot.ush` 中的 `bootargs_a` / `bootargs_b`。

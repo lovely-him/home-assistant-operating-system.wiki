@@ -9,7 +9,7 @@
 Buildroot 在构建末期提供了两个钩子点，通过 defconfig 中的配置项指定要执行的脚本：
 
 ```kconfig
-# rock3c_defconfig 中的配置（第三章已列出）
+# rk3566_rock3c_defconfig 中的配置（第三章已列出）
 BR2_ROOTFS_POST_BUILD_SCRIPT="${BR2_EXTERNAL_HAOS_PATH}/scripts/post-build.sh"
 BR2_ROOTFS_POST_IMAGE_SCRIPT="${BR2_EXTERNAL_HAOS_PATH}/scripts/post-image.sh"
 BR2_ROOTFS_POST_SCRIPT_ARGS="${BR2_EXTERNAL_HAOS_PATH}/board/rockchips/rk3566_rock3c ${BR2_EXTERNAL_HAOS_PATH}/board/rockchips/rk3566_rock3c/haos-hook.sh"
@@ -357,8 +357,8 @@ function haos_post_image() {
 `convert_disk_image_xz` 定义在 `hdd-image.sh` 中，使用 `xz` 对完整的磁盘镜像进行 LZMA2 高比例压缩：
 
 ```
-haos_rock3c-17.1.img     → 约 3GB（完整磁盘镜像，主要是未用空间）
-haos_rock3c-17.1.img.xz  → 约 1.1GB（xz 压缩后）
+haos_rk3566-rock3c-17.1.img     → 约 3GB（完整磁盘镜像，主要是未用空间）
+haos_rk3566-rock3c-17.1.img.xz  → 约 1.1GB（xz 压缩后）
 ```
 
 xz 压缩比极高的原因：3GB 磁盘中 data 分区（2GB）和 system1 分区（256MB 空）包含大量全零扇区，xz 对这类重复模式压缩率接近 100%。
@@ -374,7 +374,7 @@ buildroot-external/meta
   └─ VERSION_MAJOR=17, VERSION_MINOR=1, HAOS_ID="haos", DEPLOYMENT="production"
         │
         ├─→ haos_version() = "17.1"
-        │       └─→ IMAGE_NAME = "output/images/haos_rock3c-17.1"
+        │       └─→ IMAGE_NAME = "output/images/haos_rk3566-rock3c-17.1"
         │       └─→ os-release: VERSION_ID=17.1
         │
         └─→ DEPLOYMENT="production"

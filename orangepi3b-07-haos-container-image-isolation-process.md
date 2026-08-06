@@ -174,7 +174,7 @@ HA 发布新 Supervisor 版本时（约每月一次），手动运行 workflow �
 SUPERVISOR_MACHINE=odroid-m1  →  SUPERVISOR_MACHINE=orangepi3b
 ```
 
-文件：`configs/orangepi3b_defconfig:164`
+文件：`configs/rk3566_orangepi3b_defconfig:164`
 ```
 BR2_PACKAGE_HASSIO_MACHINE="odroid-m1"  →  BR2_PACKAGE_HASSIO_MACHINE="orangepi3b"
 ```

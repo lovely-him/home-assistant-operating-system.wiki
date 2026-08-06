@@ -77,11 +77,11 @@ docker run -it --rm --privileged \
 在容器内执行：
 
 ```bash
-make rock3c
+make rk3566_rock3c
 ```
 
 这条命令展开为（参考 `Makefile`）：
-1. `make rock3c-config`：运行 `buildroot/Makefile` 应用 `rock3c_defconfig`，生成 `output/.config`
+1. `make rk3566_rock3c-config`：运行 `buildroot/Makefile` 应用 `rk3566_rock3c_defconfig`，生成 `output/.config`
 2. 接着运行 `buildroot/Makefile` 开始完整构建
 
 **首次构建时间**：取决于机器性能，通常需要 1-4 小时（下载 + 编译工具链 + 编译内核 + 编译所有软件包）。
@@ -89,7 +89,7 @@ make rock3c
 ### 12.3.2 仅配置不构建
 
 ```bash
-make rock3c-config
+make rk3566_rock3c-config
 ```
 
 仅生成 `output/.config`，不开始编译。用于检查配置或修改内核配置（`make linux-menuconfig`）。
@@ -100,7 +100,7 @@ make rock3c-config
 
 ```bash
 make distclean      # 清除 output/ 目录，必须在切换目标前运行
-make rock3c
+make rk3566_rock3c
 ```
 
 `make distclean` 只清除 `output/`，不清除 `~/hassos-cache`（下载缓存）和 `buildroot/` 子模块。
@@ -111,8 +111,8 @@ make rock3c
 
 ```
 output/images/
-├── haos_rock3c-17.1.img.xz    ← 主要输出：完整磁盘镜像（约 1.1GB xz 压缩）
-├── haos_rock3c-17.1.raucb     ← OTA 更新包（约 187MB）
+├── haos_rk3566-rock3c-17.1.img.xz    ← 主要输出：完整磁盘镜像（约 1.1GB xz 压缩）
+├── haos_rk3566-rock3c-17.1.raucb     ← OTA 更新包（约 187MB）
 ├── boot.vfat                  ← 引导分区镜像（16MB）
 ├── spl.img                    ← SPL/U-Boot 镜像（16MB）
 ├── kernel.img                 ← 内核 SquashFS（约 14MB）
@@ -163,9 +163,9 @@ Rock3C 支持从 SD 卡或 eMMC 启动（M.2 扩展模块）。开发阶段推�
 
 ```bash
 # 在宿主机（容器外）执行
-xz -dk output/images/haos_rock3c-17.1.img.xz
+xz -dk output/images/haos_rk3566-rock3c-17.1.img.xz
 # -d = 解压  -k = 保留原始 .xz 文件
-# 解压后得到约 3GB 的 haos_rock3c-17.1.img
+# 解压后得到约 3GB 的 haos_rk3566-rock3c-17.1.img
 ```
 
 ### 12.5.2 烧录到 SD 卡
@@ -176,7 +176,7 @@ lsblk
 # 确认容量和类型，例如 /dev/sdb 或 /dev/mmcblk0
 
 # 烧录（替换 /dev/sdX 为你的实际设备）
-sudo dd if=output/images/haos_rock3c-17.1.img \
+sudo dd if=output/images/haos_rk3566-rock3c-17.1.img \
         of=/dev/sdX \
         bs=4M status=progress conv=fsync
 sudo sync
@@ -201,7 +201,7 @@ sudo eject /dev/sdX
 rkdeveloptool ld     # 列出设备（应看到 "Maskrom" 或 "Loader"）
 
 # 3. 写入完整镜像
-rkdeveloptool wl 0 haos_rock3c-17.1.img
+rkdeveloptool wl 0 haos_rk3566-rock3c-17.1.img
 
 # 4. 重启
 rkdeveloptool rd
@@ -462,15 +462,15 @@ cat /etc/rauc/system.conf | grep compatible
 ```bash
 # 修改设备树后，只重新编译内核（不重新编译所有包）
 make linux-rebuild
-make rock3c           # 重新执行打包
+make rk3566_rock3c           # 重新执行打包
 
 # 修改 U-Boot 配置后
 make uboot-rebuild
-make rock3c
+make rk3566_rock3c
 
 # 修改 AIC8800 包后
 make aic8800-rebuild
-make rock3c
+make rk3566_rock3c
 
 # 检查内核最终配置
 grep CONFIG_MMC_SDHCI_OF_DWCMSHC output/build/linux-6.12.67/.config
@@ -488,7 +488,7 @@ grep CONFIG_MMC_SDHCI_OF_DWCMSHC output/build/linux-6.12.67/.config
 |---|---|---|
 | 01 | HAOS 架构与硬件概述 | 背景知识 |
 | 02 | Buildroot BR2_EXTERNAL 机制 | `external.desc/.mk/Config.in` |
-| 03 | defconfig 分析 | `configs/rock3c_defconfig` |
+| 03 | defconfig 分析 | `configs/rk3566_rock3c_defconfig` |
 | 04 | RK3566 启动链 | `image-spl-spl.cfg`、`u-boot-rockchip.bin` |
 | 05 | U-Boot 引导脚本 | `uboot-boot.ush`、`uboot.config` |
 | 06 | 设备树 | `rk3566-rock-3c.dts` |

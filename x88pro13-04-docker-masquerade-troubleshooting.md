@@ -248,7 +248,7 @@ grep "BR2_PACKAGE_IPTABLES" buildroot-external/configs/rk3528_tvbox_x88pro13_def
 #### 对比板级配置差异
 
 ```bash
-diff buildroot-external/configs/orangepi3b_defconfig \
+diff buildroot-external/configs/rk3566_orangepi3b_defconfig \
      buildroot-external/configs/rk3528_tvbox_x88pro13_defconfig
 ```
 

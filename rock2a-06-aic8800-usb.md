@@ -55,7 +55,7 @@ config BR2_PACKAGE_AIC8800_USB
 
 对应的 help 文字也更新，说明 USB 和 SDIO 分别用于哪块板子。
 
-在 `rock2a_defconfig` 中启用：
+在 `rk3528a_rock2a_defconfig` 中启用：
 ```
 BR2_PACKAGE_AIC8800=y
 # BR2_PACKAGE_AIC8800_SDIO is not set

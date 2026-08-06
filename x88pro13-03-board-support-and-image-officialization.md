@@ -175,7 +175,7 @@ DTS 中引用的主线节点标签（`&gmac0`、`&sdhci`、`&sdmmc`、`&uart0`�
 |------|-----|--------|--------|
 | `board/rockchips/rk3566_orangepi3b/meta` | 12 | `SUPERVISOR_MACHINE=orangepi3b` | `SUPERVISOR_MACHINE=qemuarm-64` |
 | `board/rk3528_tvbox_x88pro13/meta` | 12 | `SUPERVISOR_MACHINE=rk3528-tvbox-x88pro13` | `SUPERVISOR_MACHINE=qemuarm-64` |
-| `configs/orangepi3b_defconfig` | 164 | `BR2_PACKAGE_HASSIO_MACHINE="orangepi3b"` | `BR2_PACKAGE_HASSIO_MACHINE="qemuarm-64"` |
+| `configs/rk3566_orangepi3b_defconfig` | 164 | `BR2_PACKAGE_HASSIO_MACHINE="orangepi3b"` | `BR2_PACKAGE_HASSIO_MACHINE="qemuarm-64"` |
 | `configs/rk3528_tvbox_x88pro13_defconfig` | 129 | `BR2_PACKAGE_HASSIO_MACHINE="rk3528-tvbox-x88pro13"` | `BR2_PACKAGE_HASSIO_MACHINE="qemuarm-64"` |
 | `rootfs-overlay/usr/sbin/haos-supervisor` | 16 | `ghcr.io/lovely-him/${SUPERVISOR_ARCH}-hassio-supervisor` | `ghcr.io/home-assistant/${SUPERVISOR_ARCH}-hassio-supervisor` |
 | `rootfs-overlay/usr/sbin/haos-supervisor` | 51 | `lovely-him.github.io/version/stable.json` | `version.home-assistant.io/stable.json` |

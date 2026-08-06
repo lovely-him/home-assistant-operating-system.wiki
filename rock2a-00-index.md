@@ -27,7 +27,7 @@
 |------|------|---------|
 | 01 | [01_hardware_info.md](rock2a-01-hardware-info) | 串口采集的硬件信息：SoC / 以太网 / WiFi / USB / 存储 |
 | 02 | [02_green_baseline_diff.md](rock2a-02-green-baseline-diff) | 逐文件对比 green：哪些可直接复用，哪些必须修改 |
-| 03 | [03_defconfig_diff.md](rock2a-03-defconfig-diff) | `rock2a_defconfig` vs `green_defconfig`：每一行改动及原因 |
+| 03 | [03_defconfig_diff.md](rock2a-03-defconfig-diff) | `rk3528a_rock2a_defconfig` vs `green_defconfig`：每一行改动及原因 |
 | 04 | [04_kernel_patches.md](rock2a-04-kernel-patches) | 14 个内核补丁逐一解读：USB PHY 系列 + HAOS 自定义补丁 |
 | 05 | [05_device_tree.md](rock2a-05-device-tree) | `rk3528-rock-2a.dts` 在主线的现状：以太网 / USB / WiFi 节点分析 |
 | 06 | [06_aic8800_usb.md](rock2a-06-aic8800-usb) | AIC8800 从 SDIO 到 USB 模式的包扩展：Config.in / aic8800.mk 改动 |
@@ -46,7 +46,7 @@
 | WiFi/BT | AIC8800D80，**USB 接口**（USB ID `a69c:8d81`） |
 | USB 3.0 | DWC3 `dwc3@fe500000`，host 模式 |
 | 调试串口 | `uart0`（`0xff9f0000`），主线内核为 `ttyS0`，波特率 1500000 |
-| HAOS 镜像 | `haos_rock2a-17.1.img.xz` |
+| HAOS 镜像 | `haos_rk3528a-rock2a-17.1.img.xz` |
 
 ---
 
@@ -54,7 +54,7 @@
 
 ```
 buildroot-external/
-├── configs/rock2a_defconfig
+├── configs/rk3528a_rock2a_defconfig
 ├── board/rockchips/rk3528a_rock2a/
 │   ├── meta                         # 板级元数据
 │   ├── boot-env.txt                 # haos-config.txt 内容（空）

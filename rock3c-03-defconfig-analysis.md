@@ -1,4 +1,4 @@
-# 第03章：rock3c_defconfig 完整解析
+# 第03章：rk3566_rock3c_defconfig 完整解析
 
 > **前置阅读**：[第01章](rock3c-01-haos-and-rock3c-overview)、[第02章](rock3c-02-buildroot-br2-external)  
 > **下一章**：[04_rk3566_boot_chain.md](rock3c-04-rk3566-boot-chain)
@@ -9,7 +9,7 @@
 
 `defconfig`（默认配置文件）是 Buildroot 配置的精简保存格式，只记录与默认值**不同**的选项。
 
-- 运行 `make rock3c` 时，Buildroot 先找 `configs/rock3c_defconfig`，将其展开为完整的 `.config`（位于 `output/.config`）
+- 运行 `make rk3566_rock3c` 时，Buildroot 先找 `configs/rk3566_rock3c_defconfig`，将其展开为完整的 `.config`（位于 `output/.config`）
 - `.config` 中包含数千个选项，而 `defconfig` 只有大约 170 行，两者等价但 `defconfig` 可读性高出很多
 - 格式：`选项名=值`（启用）或 `# 选项名 is not set`（明确禁用）
 
@@ -17,7 +17,7 @@
 
 ## 2. 完整 defconfig 分组解析
 
-下面按功能分组，逐行解析 `buildroot-external/configs/rock3c_defconfig` 的全部内容。
+下面按功能分组，逐行解析 `buildroot-external/configs/rk3566_rock3c_defconfig` 的全部内容。
 
 ---
 
@@ -428,7 +428,7 @@ BR2_PACKAGE_AIC8800_BT_UART_DEV="/dev/ttyS1"
 BR2_PACKAGE_AIC8800_BT_BAUD="1500000"
 ```
 
-这6行是 rock3c_defconfig 相对于其他 RK3566 板子（如 orangepi3b）的核心差异。它们启用了自定义 AIC8800 包，指定蓝牙使用 UART1（`/dev/ttyS1`）以 **1.5 Mbaud** 波特率初始化。详见第11章。
+这6行是 rk3566_rock3c_defconfig 相对于其他 RK3566 板子（如 orangepi3b）的核心差异。它们启用了自定义 AIC8800 包，指定蓝牙使用 UART1（`/dev/ttyS1`）以 **1.5 Mbaud** 波特率初始化。详见第11章。
 
 ---
 

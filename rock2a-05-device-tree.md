@@ -13,7 +13,7 @@ arch/arm64/boot/dts/rockchip/
 └── rk3528-rock-2a.dts       # ROCK 2A 专属节点（以太网 PHY、USB3 OTG、LED 颜色）
 ```
 
-`rock2a_defconfig` 中设置 `BR2_LINUX_KERNEL_INTREE_DTS_NAME="rockchip/rk3528-rock-2a"`，Buildroot 在构建时直接从内核源码树中取该文件。
+`rk3528a_rock2a_defconfig` 中设置 `BR2_LINUX_KERNEL_INTREE_DTS_NAME="rockchip/rk3528-rock-2a"`，Buildroot 在构建时直接从内核源码树中取该文件。
 
 ---
 

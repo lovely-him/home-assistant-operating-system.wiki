@@ -74,7 +74,7 @@ endif # BR2_PACKAGE_AIC8800
 
 `Config.in` 中定义的选项会出现在 `make menuconfig` 界面的 "Target packages" 菜单中。`depends on BR2_LINUX_KERNEL` 确保只有在内核构建被启用时，这个 WiFi 驱动才可选（树外模块必须依赖已构建的内核）。
 
-在 `rock3c_defconfig` 中（第三章已展示）：
+在 `rk3566_rock3c_defconfig` 中（第三章已展示）：
 ```kconfig
 BR2_PACKAGE_AIC8800=y
 BR2_PACKAGE_AIC8800_SDIO=y
