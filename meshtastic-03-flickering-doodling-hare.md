@@ -54,7 +54,7 @@ RK3566 的 `rk356x.dtsi` 中 SPI3 节点（地址 0xfe640000）和 UART7 节点�
 在 `BR2_GLOBAL_PATCH_DIR` 中添加板级 patches 目录：
 
 ```
-BR2_GLOBAL_PATCH_DIR="$(BR2_EXTERNAL_HASSOS_PATH)/patches $(BR2_EXTERNAL_HASSOS_PATH)/board/rockchips/rk3566_orangepi3b/patches"
+BR2_GLOBAL_PATCH_DIR="$(BR2_EXTERNAL_HAOS_PATH)/patches $(BR2_EXTERNAL_HAOS_PATH)/board/rockchips/rk3566_orangepi3b/patches"
 ```
 
 Buildroot 会在编译 Linux 内核时自动应用 `board/rockchips/rk3566_orangepi3b/patches/linux/` 目录下的所有 `.patch` 文件。这种方式相比 DT overlay 的优势：

@@ -33,9 +33,9 @@
 | 04 | [04_rk3566_boot_chain.md](rock3c-04-rk3566-boot-chain) | RK3566 从上电到 U-Boot 经历了哪些阶段？`u-boot-rockchip.bin` 是如何构成的？ | `board/rockchips/rk3566_rock3c/image-spl-spl.cfg`, `partition-spl-spl.cfg` |
 | 05 | [05_uboot_boot_script.md](rock3c-05-uboot-boot-script) | U-Boot 启动脚本如何实现 A/B 槽位切换？ | `board/rockchips/rk3566_rock3c/uboot-boot.ush`, `bootloader/uboot.config` |
 | 06 | [06_device_tree.md](rock3c-06-device-tree) | 设备树是什么？`rk3566-rock-3c.dts` 中哪些节点决定了以太网 / WiFi / 蓝牙 / USB？ | `arch/arm64/boot/dts/rockchip/rk3566-rock-3c.dts` |
-| 07 | [07_kernel_config_fragments.md](rock3c-07-kernel-config-fragments) | 六个内核配置碎片各管什么？叠加顺序如何影响结果？ | `kernel/v6.12.y/*.config`, `board/rockchips/rk3566_rock3c/kernel.config` |
+| 07 | [07_kernel_config_fragments.md](rock3c-07-kernel-config-fragments) | 六个内核配置碎片各管什么？叠加顺序如何影响结果？ | `kernel/v6.18.y/*.config`, `board/rockchips/rk3566_rock3c/kernel.config` |
 | 08 | [08_partition_layout_genimage.md](rock3c-08-partition-layout-genimage) | 3GB 镜像的 9 个分区各存什么？genimage 配置文件如何嵌套？ | `genimage/*.cfg`, `scripts/hdd-image.sh` |
-| 09 | [09_build_scripts.md](rock3c-09-build-scripts) | `post-build.sh` / `post-image.sh` / `hassos-hook.sh` 三层脚本各做什么？ | `scripts/post-build.sh`, `scripts/post-image.sh`, `board/rockchips/rk3566_rock3c/hassos-hook.sh` |
+| 09 | [09_build_scripts.md](rock3c-09-build-scripts) | `post-build.sh` / `post-image.sh` / `haos-hook.sh` 三层脚本各做什么？ | `scripts/post-build.sh`, `scripts/post-image.sh`, `board/rockchips/rk3566_rock3c/haos-hook.sh` |
 | 10 | [10_rauc_ota.md](rock3c-10-rauc-ota) | RAUC OTA bundle 里有什么？OTA 时 U-Boot 如何切槽？ | `ota/system.conf.gtpl`, `ota/manifest.raucm.gtpl`, `ota/rauc-hook` |
 | 11 | [11_custom_package_aic8800.md](rock3c-11-custom-package-aic8800) | 如何从零写一个 Buildroot 自定义内核模块包？补丁机制如何工作？ | `package/aic8800/Config.in`, `package/aic8800/aic8800.mk`, `0001~0004.patch` |
 | 12 | [12_build_flash_verify.md](rock3c-12-build-flash-verify) | 如何编译、烧录，以及验证以太网 / USB / WiFi / 蓝牙 / HAOS Web UI？ | — |

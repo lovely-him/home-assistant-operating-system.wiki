@@ -106,8 +106,8 @@
 | 项目 | 当前值或实现 |
 |------|---------------|
 | 内核版本 | `6.12.67` |
-| 内核基配置 | `kernel/v6.12.y/kernel-arm64-rockchip.config` |
-| 额外内核片段 | `hassos.config`、`docker.config`、`device-support.config`、`device-support-wireless.config`、`board/rk3566_dfamtb156/kernel.config` |
+| 内核基配置 | `kernel/v6.18.y/kernel-arm64-rockchip.config` |
+| 额外内核片段 | `haos.config`、`docker.config`、`device-support.config`、`device-support-wireless.config`、`board/rk3566_dfamtb156/kernel.config` |
 | DTS 来源 | `BR2_LINUX_KERNEL_CUSTOM_DTS_PATH` 指向 `board/rk3566_dfamtb156/rk3566-dfamtb156.dts` |
 | U-Boot 版本 | `2025.01` |
 | U-Boot defconfig | `orangepi-3b-rk3566` |

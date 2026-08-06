@@ -60,9 +60,9 @@ endef
 
 后续 `HASSIO_BUILD_CMDS` 中的 `fetch-container-image.sh` 不需要修改，它读取 version.json 中的 core 版本号去拉取镜像，现在拉到的就是完整 Core。
 
-### 3.2 hassos-supervisor — 镜像源替换
+### 3.2 haos-supervisor — 镜像源替换
 
-文件路径：`buildroot-external/rootfs-overlay/usr/sbin/hassos-supervisor`
+文件路径：`buildroot-external/rootfs-overlay/usr/sbin/haos-supervisor`
 
 ```diff
 # 第16行
@@ -94,9 +94,9 @@ endef
 +APPARMOR_URL="https://lovely-him.github.io/version/apparmor_${channel}.txt"
 ```
 
-### 3.5 hassos-apparmor — 镜像源替换
+### 3.5 haos-apparmor — 镜像源替换
 
-文件路径：`buildroot-external/rootfs-overlay/usr/libexec/hassos-apparmor`
+文件路径：`buildroot-external/rootfs-overlay/usr/libexec/haos-apparmor`
 
 ```diff
 # 第4行
@@ -110,7 +110,7 @@ endef
 
 初始疑虑：原版 data 分区初始大小 1280M（`create-data-partition.sh:17`），加上完整 Core 镜像是否装不下？
 
-结论：不需要增大。`hassos-expand` 服务在首次启动时会将 data 分区扩展到存储设备的剩余空间，1280M 只是构建时的初始大小。构建阶段写入的所有容器镜像（supervisor + 6 个插件 + 完整 Core）在 1280M 内可以容纳，因为 OCI 镜像以 tar 包形式存储，经 Docker-in-Docker 导入后的实际占用在可控范围内。
+结论：不需要增大。`haos-expand` 服务在首次启动时会将 data 分区扩展到存储设备的剩余空间，1280M 只是构建时的初始大小。构建阶段写入的所有容器镜像（supervisor + 6 个插件 + 完整 Core）在 1280M 内可以容纳，因为 OCI 镜像以 tar 包形式存储，经 Docker-in-Docker 导入后的实际占用在可控范围内。
 
 ### 4.2 Makefile 中 jq 的 `$$machine` 转义
 

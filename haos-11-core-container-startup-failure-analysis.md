@@ -128,7 +128,7 @@ curl -I https://ghcr.io
 
 **命令**:
 ```bash
-systemctl status hassos-supervisor
+systemctl status haos-supervisor
 ```
 
 **结果**: 服务状态显示为 `active (running)`，但启动时间为 June 25 17:18（异常旧的时间戳）
@@ -320,7 +320,7 @@ df -h /mnt/data
 
 **命令**:
 ```bash
-systemctl restart hassos-supervisor
+systemctl restart haos-supervisor
 ```
 
 **执行时间**: 2026-03-10 02:43:32
@@ -588,7 +588,7 @@ docker stats --no-stream homeassistant
 # /usr/local/bin/graceful-shutdown.sh
 
 # 停止 Supervisor
-systemctl stop hassos-supervisor
+systemctl stop haos-supervisor
 
 # 等待容器停止
 sleep 10
@@ -638,7 +638,7 @@ recorder:
 
 3. **Supervisor 状态**
    ```bash
-   systemctl status hassos-supervisor
+   systemctl status haos-supervisor
    ```
 
 4. **查看错误日志**
@@ -748,13 +748,13 @@ docker inspect homeassistant
 
 ```bash
 # 查看 Supervisor 服务状态
-systemctl status hassos-supervisor
+systemctl status haos-supervisor
 
 # 重启 Supervisor 服务
-systemctl restart hassos-supervisor
+systemctl restart haos-supervisor
 
 # 查看服务日志
-journalctl -u hassos-supervisor -n 50 --no-pager
+journalctl -u haos-supervisor -n 50 --no-pager
 ```
 
 #### 存储管理
@@ -810,8 +810,8 @@ no such file or directory
 ```
 2026-03-10 02:43:38 homeassistant systemd[1]: Starting HassOS supervisor...
 2026-03-10 02:43:38 homeassistant systemd[1]: Started HassOS supervisor.
-2026-03-10 02:43:39 homeassistant hassos-supervisor[5559]: [INFO] Starting the Supervisor...
-2026-03-10 02:43:40 homeassistant hassos-supervisor[5583]: hassio_supervisor
+2026-03-10 02:43:39 homeassistant haos-supervisor[5559]: [INFO] Starting the Supervisor...
+2026-03-10 02:43:40 homeassistant haos-supervisor[5583]: hassio_supervisor
 ```
 
 #### Core 容器启动日志

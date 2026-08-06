@@ -45,9 +45,9 @@
 
 | 组件 | 评级 | 理由 |
 |------|------|------|
-| hassos-cli 等待逻辑 | ❌ 不适用 | him fork 版本更优（信号处理、动画、详细错误指引） |
-| hassos-cli HACS 安装 | ⚠️ 不建议 | 同上 HACS 评估 |
-| hassos-cli 赞助信息 | ❌ 不适用 | 特定于 HAOS-CN 社区 |
+| haos-cli 等待逻辑 | ❌ 不适用 | him fork 版本更优（信号处理、动画、详细错误指引） |
+| haos-cli HACS 安装 | ⚠️ 不建议 | 同上 HACS 评估 |
+| haos-cli 赞助信息 | ❌ 不适用 | 特定于 HAOS-CN 社区 |
 | 时区设置 | ❌ 不适用 | 仓库中不可见 |
 | rootfs-overlay | ❌ 不适用 | HAOS-CN 仅 2 个文件，him fork 已有完整 90+ 文件 |
 | post-build.sh | ❌ 不适用 | 无差异 |
@@ -63,7 +63,7 @@
 | AP6256 固件包 | 🔧 需适配 | BCM43456 WiFi 固件，如有需要可复用 |
 | Matter 包 | 🔧 需适配 | TEE + Matter 支持，仅 iHost 需要 |
 | 内核 fragment 模式 | ✅ 可直接用 | 板级 `kernel.config` fragment 的组织方式可直接参考 |
-| hassos-hook.sh 模式 | ✅ 可直接用 | 标准的 `hassos_pre_image`/`hassos_post_image` 钩子模式 |
+| haos-hook.sh 模式 | ✅ 可直接用 | 标准的 `haos_pre_image`/`haos_post_image` 钩子模式 |
 
 ## 7.3 按优先级排序的可操作项
 
@@ -80,7 +80,7 @@
 ### 不建议采纳
 
 5. **HACS 自动安装** — 安全性问题（无校验、第三方服务器、自动重启）
-6. **hassos-cli 替换** — him fork 版本在信号处理和用户体验方面更完善
+6. **haos-cli 替换** — him fork 版本在信号处理和用户体验方面更完善
 
 ## 7.4 总结
 
@@ -90,6 +90,6 @@ HAOS-CN 仓库的核心价值在于 3 个板级支持的实现，特别是 RK356
 - 总计 3 类可见修改
 - 其中 1 类（板级支持）有实质参考价值
 - 其中 1 类（Docker 镜像）有边际参考价值
-- 其中 1 类（hassos-cli）不建议参考
+- 其中 1 类（haos-cli）不建议参考
 
 **外部脚本实现的修改**：至少 7 项功能在仓库中完全不可见，无法分析或复用。

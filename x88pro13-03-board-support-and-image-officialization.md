@@ -25,7 +25,7 @@
 | `board/rk3528_tvbox_x88pro13/kernel.config` | 板级内核配置片段，追加 RK3528 专用驱动选项 |
 | `board/rk3528_tvbox_x88pro13/cmdline.txt` | 内核命令行参数（串口 ttyS0@1500000，earlycon 地址 0xff9f0000） |
 | `board/rk3528_tvbox_x88pro13/uboot-boot.ush` | U-Boot 启动脚本，实现 A/B 分区 RAUC 逻辑，加载 `rk3528-x88pro13.dtb` |
-| `board/rk3528_tvbox_x88pro13/hassos-hook.sh` | 构建钩子，将 boot.scr、DTB、配置文件复制到启动分区 |
+| `board/rk3528_tvbox_x88pro13/haos-hook.sh` | 构建钩子，将 boot.scr、DTB、配置文件复制到启动分区 |
 | `board/rk3528_tvbox_x88pro13/image-spl-spl.cfg` | genimage SPL 镜像配置（U-Boot 写入 offset 32k） |
 | `board/rk3528_tvbox_x88pro13/partition-spl-spl.cfg` | genimage SPL 分区配置 |
 | `board/rk3528_tvbox_x88pro13/boot-env.txt` | 启动环境变量（空，使用默认值） |
@@ -41,7 +41,7 @@
 
 `matrix.json` 定义了所有参与 GitHub Actions 自动构建的板子列表。每次 push 或 release 时，GitHub Actions 读取此 JSON，为每个板子启动独立的构建任务并发布镜像到 GitHub Releases。新板必须添加到此文件才能参与 CI/CD 流程。
 
-参考板为 Orange Pi 3B（同为 Rockchip aarch64，结构最接近）。`hassos-hook.sh`、`image-spl-spl.cfg`、`partition-spl-spl.cfg` 与 Orange Pi 3B 完全相同。`uboot-boot.ush` 仅修改了 `fdtfile` 变量名。
+参考板为 Orange Pi 3B（同为 Rockchip aarch64，结构最接近）。`haos-hook.sh`、`image-spl-spl.cfg`、`partition-spl-spl.cfg` 与 Orange Pi 3B 完全相同。`uboot-boot.ush` 仅修改了 `fdtfile` 变量名。
 
 ### 2.2 内核版本选择逻辑
 
@@ -67,7 +67,7 @@ RK3528 主线支持的合入时间线：
 |--------|------|------|
 | v4l2loopback 不兼容 | 6.18 内核 API 变化（`del_timer_sync` 移除、`v4l2_fh_add/del` 签名变更），v4l2loopback 0.13.2 无法编译 | 已在 defconfig 中禁用，虚拟摄像头设备不可用，不影响 HA 核心功能 |
 | gasket 不兼容 | 6.18 内核 `MODULE_IMPORT_NS` 宏签名变更，gasket 模块无法编译 | 已在 defconfig 中禁用，Google Coral TPU 不可用，X88Pro13 无此硬件 |
-| 其他 HAOS 功能 | 内核配置片段（hassos.config、docker.config 等）、systemd、Docker、RAUC OTA、AppArmor 等 | **无差异**，全部正常工作，共享配置片段向前兼容 6.18 |
+| 其他 HAOS 功能 | 内核配置片段（haos.config、docker.config 等）、systemd、Docker、RAUC OTA、AppArmor 等 | **无差异**，全部正常工作，共享配置片段向前兼容 6.18 |
 
 ### 2.3 关键版本选择
 
@@ -76,8 +76,8 @@ RK3528 主线支持的合入时间线：
 | Linux 内核 | 6.18.13 | RK3528 主线支持最完整的版本（含 GPU、电源域、PCIe PHY、GMAC、eMMC、SD），详见 2.2 节 |
 | U-Boot | 2025.07 | RK3528 支持首次合入主线的版本，defconfig 为 `generic-rk3528` |
 | rkbin (ATF/TPL) | commit `74213af` | 包含 `rk3528_bl31_v1.20.elf` 和 `rk3528_ddr_1056MHz_v1.11.bin`，旧版 commit `b4558da`（其他板使用）仅有 bl31 v1.16 |
-| 内核基础配置 | `kernel/v6.12.y/kernel-arm64-rockchip.config` | 复用现有 Rockchip ARM64 基础配置，6.18 内核向后兼容 6.12 的 Kconfig 选项 |
-| 内核配置片段 | `kernel/v6.12.y/hassos.config` 等 4 个共享片段 + 板级 `kernel.config` | 共享片段提供 HAOS 通用功能（ZRAM、AppArmor、Docker cgroups 等），板级片段追加 RK3528 专用驱动 |
+| 内核基础配置 | `kernel/v6.18.y/kernel-arm64-rockchip.config` | 复用现有 Rockchip ARM64 基础配置，6.18 内核向后兼容 6.12 的 Kconfig 选项 |
+| 内核配置片段 | `kernel/v6.18.y/haos.config` 等 4 个共享片段 + 板级 `kernel.config` | 共享片段提供 HAOS 通用功能（ZRAM、AppArmor、Docker cgroups 等），板级片段追加 RK3528 专用驱动 |
 | Linux Headers | `BR2_PACKAGE_HOST_LINUX_HEADERS_CUSTOM_6_12` | Buildroot 2024.08 的最高选项，标注为 "6.12.x or later"，适用于 6.18 内核 |
 
 ### 2.4 DTS 补丁说明
@@ -177,12 +177,12 @@ DTS 中引用的主线节点标签（`&gmac0`、`&sdhci`、`&sdmmc`、`&uart0`�
 | `board/rk3528_tvbox_x88pro13/meta` | 12 | `SUPERVISOR_MACHINE=rk3528-tvbox-x88pro13` | `SUPERVISOR_MACHINE=qemuarm-64` |
 | `configs/orangepi3b_defconfig` | 164 | `BR2_PACKAGE_HASSIO_MACHINE="orangepi3b"` | `BR2_PACKAGE_HASSIO_MACHINE="qemuarm-64"` |
 | `configs/rk3528_tvbox_x88pro13_defconfig` | 129 | `BR2_PACKAGE_HASSIO_MACHINE="rk3528-tvbox-x88pro13"` | `BR2_PACKAGE_HASSIO_MACHINE="qemuarm-64"` |
-| `rootfs-overlay/usr/sbin/hassos-supervisor` | 16 | `ghcr.io/lovely-him/${SUPERVISOR_ARCH}-hassio-supervisor` | `ghcr.io/home-assistant/${SUPERVISOR_ARCH}-hassio-supervisor` |
-| `rootfs-overlay/usr/sbin/hassos-supervisor` | 51 | `lovely-him.github.io/version/stable.json` | `version.home-assistant.io/stable.json` |
+| `rootfs-overlay/usr/sbin/haos-supervisor` | 16 | `ghcr.io/lovely-him/${SUPERVISOR_ARCH}-hassio-supervisor` | `ghcr.io/home-assistant/${SUPERVISOR_ARCH}-hassio-supervisor` |
+| `rootfs-overlay/usr/sbin/haos-supervisor` | 51 | `lovely-him.github.io/version/stable.json` | `version.home-assistant.io/stable.json` |
 | `package/hassio/dind-import-containers.sh` | 23 | `ghcr.io/lovely-him/${arch}-hassio-supervisor:latest` | `ghcr.io/home-assistant/${arch}-hassio-supervisor:latest` |
 | `package/hassio/hassio.mk` | 12 | `lovely-him.github.io/version/` | `version.home-assistant.io/` |
 | `package/hassio/create-data-partition.sh` | 12 | `lovely-him.github.io/version/apparmor_${channel}.txt` | `version.home-assistant.io/apparmor_${channel}.txt` |
-| `rootfs-overlay/usr/libexec/hassos-apparmor` | 4 | `lovely-him.github.io/version/apparmor.txt` | `version.home-assistant.io/apparmor.txt` |
+| `rootfs-overlay/usr/libexec/haos-apparmor` | 4 | `lovely-him.github.io/version/apparmor.txt` | `version.home-assistant.io/apparmor.txt` |
 
 改动后的镜像拉取链路：
 

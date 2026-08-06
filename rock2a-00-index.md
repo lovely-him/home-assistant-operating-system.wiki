@@ -62,7 +62,7 @@ buildroot-external/
 │   ├── kernel.config                # RK3528 额外内核配置片段
 │   ├── uboot.config                 # U-Boot 额外配置片段（空）
 │   ├── uboot-boot.ush               # A/B 槽切换启动脚本
-│   ├── hassos-hook.sh               # post-image 钩子
+│   ├── haos-hook.sh               # post-image 钩子
 │   ├── image-spl-spl.cfg            # SPL 镜像 genimage 配置
 │   ├── partition-spl-spl.cfg        # SPL 分区 genimage 配置
 │   └── patches/linux/               # 14 个内核补丁

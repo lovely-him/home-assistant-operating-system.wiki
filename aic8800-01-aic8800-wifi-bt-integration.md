@@ -193,19 +193,19 @@ AIC8800_BT_BAUD      = $(call qstrip,$(BR2_PACKAGE_AIC8800_BT_BAUD))
 AIC8800_BT_UART_UNIT = $(subst /,-,$(AIC8800_BT_UART_DEV:/%=%)).device
 
 define AIC8800_INSTALL_BT
-    $(INSTALL) -D -m 0755 $(BR2_EXTERNAL_HASSOS_PATH)/package/aic8800/aic-bluetooth \
+    $(INSTALL) -D -m 0755 $(BR2_EXTERNAL_HAOS_PATH)/package/aic8800/aic-bluetooth \
         $(TARGET_DIR)/usr/libexec/aic-bluetooth
     $(SED) 's|@UART_DEV@|$(AIC8800_BT_UART_DEV)|g' \
         $(TARGET_DIR)/usr/libexec/aic-bluetooth
     $(SED) 's|@BAUD@|$(AIC8800_BT_BAUD)|g' \
         $(TARGET_DIR)/usr/libexec/aic-bluetooth
-    $(INSTALL) -D -m 0644 $(BR2_EXTERNAL_HASSOS_PATH)/package/aic8800/aic-bluetooth.service \
+    $(INSTALL) -D -m 0644 $(BR2_EXTERNAL_HAOS_PATH)/package/aic8800/aic-bluetooth.service \
         $(TARGET_DIR)/usr/lib/systemd/system/aic-bluetooth.service
     $(SED) 's|@UART_DEV@|$(AIC8800_BT_UART_DEV)|g' \
         $(TARGET_DIR)/usr/lib/systemd/system/aic-bluetooth.service
     $(SED) 's|@UART_DEV_UNIT@|$(AIC8800_BT_UART_UNIT)|g' \
         $(TARGET_DIR)/usr/lib/systemd/system/aic-bluetooth.service
-    $(INSTALL) -D -m 0644 $(BR2_EXTERNAL_HASSOS_PATH)/package/aic8800/70-aic-bluetooth.preset \
+    $(INSTALL) -D -m 0644 $(BR2_EXTERNAL_HAOS_PATH)/package/aic8800/70-aic-bluetooth.preset \
         $(TARGET_DIR)/usr/lib/systemd/system-preset/70-aic-bluetooth.preset
 endef
 AIC8800_POST_INSTALL_TARGET_HOOKS += AIC8800_INSTALL_BT
@@ -231,13 +231,13 @@ $(eval $(generic-package))
 
 **`buildroot-external/external.mk`**（自动发现，无需手动修改）：
 ```makefile
-include $(sort $(wildcard $(BR2_EXTERNAL_HASSOS_PATH)/package/*/*.mk))
+include $(sort $(wildcard $(BR2_EXTERNAL_HAOS_PATH)/package/*/*.mk))
 ```
 只要 `.mk` 文件放在正确目录，构建系统自动包含它。
 
 **`buildroot-external/Config.in`**（需手动追加一行）：
 ```kconfig
-source "$BR2_EXTERNAL_HASSOS_PATH/package/aic8800/Config.in"
+source "$BR2_EXTERNAL_HAOS_PATH/package/aic8800/Config.in"
 ```
 这使得 `BR2_PACKAGE_AIC8800` 等配置项在 `menuconfig` 和 `defconfig` 中可见。
 

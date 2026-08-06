@@ -73,13 +73,13 @@ desc: HassOS Buildroot tree
 `name: HASSOS` 这一行决定了一个关键变量名：
 
 ```
-BR2_EXTERNAL_HASSOS_PATH = /path/to/buildroot-external
+BR2_EXTERNAL_HAOS_PATH = /path/to/buildroot-external
 ```
 
-在 `defconfig`、`Makefile` 和各 `.mk` 文件中，凡是看到 `$(BR2_EXTERNAL_HASSOS_PATH)` 的地方，Buildroot 都会把它替换为 `buildroot-external/` 的绝对路径。这就是为什么 defconfig 里可以写：
+在 `defconfig`、`Makefile` 和各 `.mk` 文件中，凡是看到 `$(BR2_EXTERNAL_HAOS_PATH)` 的地方，Buildroot 都会把它替换为 `buildroot-external/` 的绝对路径。这就是为什么 defconfig 里可以写：
 
 ```
-BR2_LINUX_KERNEL_CUSTOM_CONFIG_FILE="$(BR2_EXTERNAL_HASSOS_PATH)/kernel/v6.12.y/kernel-arm64-rockchip.config"
+BR2_LINUX_KERNEL_CUSTOM_CONFIG_FILE="$(BR2_EXTERNAL_HAOS_PATH)/kernel/v6.18.y/kernel-arm64-rockchip.config"
 ```
 
 **规则**：`name` 字段必须全大写字母，Buildroot 自动转为 `BR2_EXTERNAL_<NAME>_PATH`。
@@ -89,7 +89,7 @@ BR2_LINUX_KERNEL_CUSTOM_CONFIG_FILE="$(BR2_EXTERNAL_HASSOS_PATH)/kernel/v6.12.y/
 文件路径：`buildroot-external/external.mk`
 
 ```makefile
-include $(sort $(wildcard $(BR2_EXTERNAL_HASSOS_PATH)/package/*/*.mk))
+include $(sort $(wildcard $(BR2_EXTERNAL_HAOS_PATH)/package/*/*.mk))
 ```
 
 通配符展开 `package/*/` 下的所有 `.mk` 文件并全部 include。每个 `.mk` 文件是一个软件包的构建规则，例如 `package/aic8800/aic8800.mk`。
@@ -99,9 +99,9 @@ include $(sort $(wildcard $(BR2_EXTERNAL_HASSOS_PATH)/package/*/*.mk))
 文件路径：`buildroot-external/Config.in`
 
 ```kconfig
-source "$BR2_EXTERNAL_HASSOS_PATH/package/aic8800/Config.in"
-source "$BR2_EXTERNAL_HASSOS_PATH/package/hassio/Config.in"
-source "$BR2_EXTERNAL_HASSOS_PATH/package/os-agent/Config.in"
+source "$BR2_EXTERNAL_HAOS_PATH/package/aic8800/Config.in"
+source "$BR2_EXTERNAL_HAOS_PATH/package/hassio/Config.in"
+source "$BR2_EXTERNAL_HAOS_PATH/package/os-agent/Config.in"
 # ... 其他自定义包
 ```
 
@@ -128,16 +128,16 @@ buildroot-external/
 │       ├── meta           ← 板级参数（BOARD_ID、DISK_SIZE、BOOTLOADER …）
 │       ├── kernel.config  ← 板级内核配置碎片
 │       ├── uboot-boot.ush ← U-Boot 启动脚本源文件
-│       ├── hassos-hook.sh ← 板级构建钩子（pre/post image）
+│       ├── haos-hook.sh ← 板级构建钩子（pre/post image）
 │       └── …
 │
 ├── bootloader/            ← U-Boot 通用配置片段（所有 U-Boot 板子共享）
 │   └── uboot.config
 │
 ├── kernel/                ← 内核配置碎片（按内核版本分目录）
-│   └── v6.12.y/
+│   └── v6.18.y/
 │       ├── kernel-arm64-rockchip.config  ← 基础配置（Rockchip aarch64）
-│       ├── hassos.config                 ← HAOS 系统级需求
+│       ├── haos.config                 ← HAOS 系统级需求
 │       ├── docker.config                 ← Docker 容器需求
 │       ├── device-support.config         ← 通用外设驱动
 │       └── device-support-wireless.config ← USB/SDIO 无线驱动

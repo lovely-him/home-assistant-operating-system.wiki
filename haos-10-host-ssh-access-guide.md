@@ -62,7 +62,7 @@ systemctl start dropbear
 
 ```bash
 # 查看 supervisor 日志
-journalctl -f -u hassos-supervisor.service
+journalctl -f -u haos-supervisor.service
 docker logs hassio_supervisor
 
 # 查看 Home Assistant 日志

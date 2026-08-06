@@ -52,11 +52,11 @@ grep "CONFIG_NF_NAT_MASQUERADE\|CONFIG_IP_NF_TARGET_MASQUERADE" output/build/lin
 查看 docker.config：
 
 ```bash
-grep MASQUERADE buildroot-external/kernel/v6.12.y/docker.config
+grep MASQUERADE buildroot-external/kernel/v6.18.y/docker.config
 # CONFIG_IP_NF_TARGET_MASQUERADE=y
 ```
 
-尝试在全局 `buildroot-external/kernel/v6.12.y/docker.config` 中添加 `CONFIG_NETFILTER_XT_TARGET_MASQUERADE=y`。
+尝试在全局 `buildroot-external/kernel/v6.18.y/docker.config` 中添加 `CONFIG_NETFILTER_XT_TARGET_MASQUERADE=y`。
 
 #### 为什么错误
 
@@ -276,21 +276,21 @@ grep "BR2_LINUX_KERNEL_CUSTOM_VERSION_VALUE" buildroot-external/configs/*_defcon
 ls -la buildroot-external/kernel/
 # drwxrwxr-x  3 him him 4096 Feb 13 22:59 .
 # drwxrwxr-x 12 him him 4096 Feb 13 22:59 ..
-# drwxrwxr-x  2 him him 4096 Feb 28 13:35 v6.12.y
+# drwxrwxr-x  2 him him 4096 Feb 28 13:35 v6.18.y
 ```
 
-**关键问题**：整个项目只有 `v6.12.y` 一个内核配置目录，但 X88Pro13 使用的是 6.18.13 内核。
+**关键问题**：整个项目只有 `v6.18.y` 一个内核配置目录，但 X88Pro13 使用的是 6.18.13 内核。
 
-所有 defconfig 都引用 `kernel/v6.12.y/docker.config`，包括 X88Pro13：
+所有 defconfig 都引用 `kernel/v6.18.y/docker.config`，包括 X88Pro13：
 
 ```bash
 grep "BR2_LINUX_KERNEL_CONFIG_FRAGMENT_FILES" buildroot-external/configs/rk3528_tvbox_x88pro13_defconfig
-# BR2_LINUX_KERNEL_CONFIG_FRAGMENT_FILES="$(BR2_EXTERNAL_HASSOS_PATH)/kernel/v6.12.y/hassos.config $(BR2_EXTERNAL_HASSOS_PATH)/kernel/v6.12.y/docker.config ..."
+# BR2_LINUX_KERNEL_CONFIG_FRAGMENT_FILES="$(BR2_EXTERNAL_HAOS_PATH)/kernel/v6.18.y/haos.config $(BR2_EXTERNAL_HAOS_PATH)/kernel/v6.18.y/docker.config ..."
 ```
 
 #### 关键认识
 
-- X88Pro13 使用 6.18.13 内核，但配置片段仍指向 v6.12.y
+- X88Pro13 使用 6.18.13 内核，但配置片段仍指向 v6.18.y
 - 内核配置选项在不同版本间发生了变化
 - 6.12 的 docker.config 在 6.18 内核上部分不兼容
 
@@ -313,10 +313,10 @@ grep "BR2_LINUX_KERNEL_CUSTOM_VERSION_VALUE" buildroot-external/configs/*_defcon
 所有板子的 defconfig 都引用相同的配置片段目录：
 
 ```
-BR2_LINUX_KERNEL_CONFIG_FRAGMENT_FILES="$(BR2_EXTERNAL_HASSOS_PATH)/kernel/v6.12.y/hassos.config $(BR2_EXTERNAL_HASSOS_PATH)/kernel/v6.12.y/docker.config ..."
+BR2_LINUX_KERNEL_CONFIG_FRAGMENT_FILES="$(BR2_EXTERNAL_HAOS_PATH)/kernel/v6.18.y/haos.config $(BR2_EXTERNAL_HAOS_PATH)/kernel/v6.18.y/docker.config ..."
 ```
 
-但项目中只有 `kernel/v6.12.y/` 目录，没有 `kernel/v6.18.y/`。
+但项目中只有 `kernel/v6.18.y/` 目录，没有 `kernel/v6.18.y/`。
 
 #### 问题根源
 
@@ -327,7 +327,7 @@ BR2_LINUX_KERNEL_CONFIG_FRAGMENT_FILES="$(BR2_EXTERNAL_HASSOS_PATH)/kernel/v6.12
 #### docker.config 中的 MASQUERADE 配置
 
 ```bash
-grep MASQUERADE buildroot-external/kernel/v6.12.y/docker.config
+grep MASQUERADE buildroot-external/kernel/v6.18.y/docker.config
 ```
 
 ```

@@ -41,7 +41,7 @@ fileenv ${devtype} ${devnum}:${boot_partnum} ${ramdisk_addr_r} cmdline.txt cmdli
 加载后作为 `${cmdline}` 变量拼接到内核 bootargs 中（`uboot-boot.ush:69`）：
 
 ```bash
-setenv bootargs "${bootargs_hassos} ${bootargs_a} rauc.slot=A ${cmdline}"
+setenv bootargs "${bootargs_haos} ${bootargs_a} rauc.slot=A ${cmdline}"
 ```
 
 cmdline.txt 各参数说明：

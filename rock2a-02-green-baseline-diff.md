@@ -11,7 +11,7 @@
 | `meta` | **必须修改** | 4 个字段不同，新增 2 个字段 |
 | `cmdline.txt` | **必须修改** | 串口名 + earlycon 地址 + 追加参数 |
 | `uboot-boot.ush` | **必须修改** | 移除 Green 专属按钮逻辑，修改 DTB 文件名 |
-| `hassos-hook.sh` | **原样复用** | 内容完全通用 |
+| `haos-hook.sh` | **原样复用** | 内容完全通用 |
 | `image-spl-spl.cfg` | **原样复用** | 内容完全通用 |
 | `partition-spl-spl.cfg` | **必须修改** | 新增 uboot 分区描述 |
 | `uboot.config` | **原样复用** | green 本身就是空文件 |
@@ -143,25 +143,25 @@ part start ${devtype} ${devnum} hassos-bootstate mmc_env
 
 两种方式都能找到同一个分区，标签名方式更清晰，分区号方式依赖固定布局。
 
-**4. `bootargs_hassos` 中 `rootwait` 位置**
+**4. `bootargs_haos` 中 `rootwait` 位置**
 
-green 把 `rootwait` 放在 `bootargs_hassos` 里，rock2a 省略。`rootwait` 用于等待 MMC 设备就绪；从 SD 卡启动时 U-Boot 在加载内核前已与 SD 卡完成通信，内核启动时设备已就绪，`rootwait` 不是必须的。
+green 把 `rootwait` 放在 `bootargs_haos` 里，rock2a 省略。`rootwait` 用于等待 MMC 设备就绪；从 SD 卡启动时 U-Boot 在加载内核前已与 SD 卡完成通信，内核启动时设备已就绪，`rootwait` 不是必须的。
 
 ---
 
-## hassos-hook.sh
+## haos-hook.sh
 
 **完全相同，原样复用。**
 
 ```bash
-function hassos_pre_image() {
+function haos_pre_image() {
     local BOOT_DATA="$(path_boot_dir)"
     cp "${BINARIES_DIR}/boot.scr" "${BOOT_DATA}/boot.scr"
     cp "${BINARIES_DIR}"/*.dtb "${BOOT_DATA}/"
     cp "${BOARD_DIR}/boot-env.txt" "${BOOT_DATA}/haos-config.txt"
     cp "${BOARD_DIR}/cmdline.txt" "${BOOT_DATA}/cmdline.txt"
 }
-function hassos_post_image() {
+function haos_post_image() {
     convert_disk_image_xz
 }
 ```
@@ -263,4 +263,4 @@ CONFIG_NETFILTER_XT_TARGET_MASQUERADE=y
 CONFIG_NETFILTER_XT_TARGET_REDIRECT=y
 ```
 
-这个文件是在 `kernel/v6.12.y/kernel-arm64-rockchip.config`（基础大配置）之上叠加的板级片段，只需要写 RK3528 特有的或需要调整的选项。green 里的 `SENSORS_GPIO_FAN` 和 `KEYBOARD_GPIO_POLLED` 是 HA Green 特有硬件需要的，rock2a 不用。新增的 USB 和以太网驱动项是基础配置里没有的，必须在这里补充。
+这个文件是在 `kernel/v6.18.y/kernel-arm64-rockchip.config`（基础大配置）之上叠加的板级片段，只需要写 RK3528 特有的或需要调整的选项。green 里的 `SENSORS_GPIO_FAN` 和 `KEYBOARD_GPIO_POLLED` 是 HA Green 特有硬件需要的，rock2a 不用。新增的 USB 和以太网驱动项是基础配置里没有的，必须在这里补充。

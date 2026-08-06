@@ -77,7 +77,7 @@ endef
 
 # 安装 systemd 服务
 define MESHTASTIC_INSTALL_INIT_SYSTEMD
-	$(INSTALL) -D -m 0644 $(BR2_EXTERNAL_HASSOS_PATH)/package/meshtastic/meshtasticd.service \
+	$(INSTALL) -D -m 0644 $(BR2_EXTERNAL_HAOS_PATH)/package/meshtastic/meshtasticd.service \
 		$(TARGET_DIR)/usr/lib/systemd/system/meshtasticd.service
 endef
 
@@ -362,7 +362,7 @@ EOF
 编辑 `buildroot-external/Config.in`，添加：
 
 ```kconfig
-source "$BR2_EXTERNAL_HASSOS_PATH/package/mypackage/Config.in"
+source "$BR2_EXTERNAL_HAOS_PATH/package/mypackage/Config.in"
 ```
 
 ### 5. 启用并编译

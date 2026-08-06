@@ -83,7 +83,7 @@ interval=600
 
 ### HAOS-CN 的连通性检测
 
-HAOS-CN 仓库中的 `hassos-cli` 包含一行连通性检测：
+HAOS-CN 仓库中的 `haos-cli` 包含一行连通性检测：
 
 ```sh
 if curl -fs --max-time 3 https://version.hasscn.top/online.txt >/dev/null 2>&1 && ...
@@ -98,7 +98,7 @@ HAOS-CN README 提到"系统网络检查迁移至国内腾讯BGP节点"，但 `N
 | 检测类型 | him fork | HAOS-CN 仓库可见 | HAOS-CN 外部脚本 |
 |---------|----------|-----------------|-----------------|
 | NetworkManager connectivity | checkonline.home-assistant.io | 未修改 | 可能替换为国内节点 |
-| hassos-cli 中的检测 | 无 | version.hasscn.top（HACS 前置） | — |
+| haos-cli 中的检测 | 无 | version.hasscn.top（HACS 前置） | — |
 
 ## 2.3 NTP 时间同步
 

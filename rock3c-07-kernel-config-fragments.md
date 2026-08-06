@@ -52,12 +52,12 @@ CONFIG_CPU_FREQ_DEFAULT_GOV_PERFORMANCE=y
 ```kconfig
 BR2_LINUX_KERNEL_CONFIG_USING_FRAGMENT_FILES=y
 BR2_LINUX_KERNEL_CONFIG_FRAGMENT_FILES="\
-    $(BR2_EXTERNAL_HASSOS_PATH)/kernel/v6.12.y/kernel-arm64-rockchip.config \
-    $(BR2_EXTERNAL_HASSOS_PATH)/kernel/v6.12.y/hassos.config \
-    $(BR2_EXTERNAL_HASSOS_PATH)/kernel/v6.12.y/docker.config \
-    $(BR2_EXTERNAL_HASSOS_PATH)/kernel/v6.12.y/device-support.config \
-    $(BR2_EXTERNAL_HASSOS_PATH)/kernel/v6.12.y/device-support-wireless.config \
-    $(BR2_EXTERNAL_HASSOS_PATH)/board/rockchips/rk3566_rock3c/kernel.config"
+    $(BR2_EXTERNAL_HAOS_PATH)/kernel/v6.18.y/kernel-arm64-rockchip.config \
+    $(BR2_EXTERNAL_HAOS_PATH)/kernel/v6.18.y/haos.config \
+    $(BR2_EXTERNAL_HAOS_PATH)/kernel/v6.18.y/docker.config \
+    $(BR2_EXTERNAL_HAOS_PATH)/kernel/v6.18.y/device-support.config \
+    $(BR2_EXTERNAL_HAOS_PATH)/kernel/v6.18.y/device-support-wireless.config \
+    $(BR2_EXTERNAL_HAOS_PATH)/board/rockchips/rk3566_rock3c/kernel.config"
 ```
 
 Buildroot 的 `linux.mk` 在配置阶段：
@@ -66,7 +66,7 @@ Buildroot 的 `linux.mk` 在配置阶段：
 2. 再依次用 `merge_config.sh` 叠加后续每个片段
 3. 最后运行 `make olddefconfig` 填充默认值
 
-**`$(BR2_EXTERNAL_HASSOS_PATH)` 变量**由 `buildroot-external/external.desc` 中 `name: HASSOS` 派生（第二章有详细说明），展开为 `buildroot-external/` 的绝对路径。
+**`$(BR2_EXTERNAL_HAOS_PATH)` 变量**由 `buildroot-external/external.desc` 中 `name: HASSOS` 派生（第二章有详细说明），展开为 `buildroot-external/` 的绝对路径。
 
 片段的**顺序决定优先级**：越靠后的片段优先级越高。因此板级片段 `board/rockchips/rk3566_rock3c/kernel.config` 放在最后，确保板级选项最终生效。
 
@@ -74,7 +74,7 @@ Buildroot 的 `linux.mk` 在配置阶段：
 
 ## 7.4 片段一：`kernel-arm64-rockchip.config`
 
-**文件位置**：`buildroot-external/kernel/v6.12.y/kernel-arm64-rockchip.config`  
+**文件位置**：`buildroot-external/kernel/v6.18.y/kernel-arm64-rockchip.config`  
 **职责**：建立 aarch64 + Rockchip 平台的基础驱动集
 
 ### 架构与平台
@@ -124,9 +124,9 @@ BPF（Berkeley Packet Filter）是 Docker 网络过滤和系统调用审计的�
 
 ---
 
-## 7.5 片段二：`hassos.config`
+## 7.5 片段二：`haos.config`
 
-**文件位置**：`buildroot-external/kernel/v6.12.y/hassos.config`  
+**文件位置**：`buildroot-external/kernel/v6.18.y/haos.config`  
 **职责**：定义 HAOS 操作系统层面的核心特性
 
 ### 版本标识
@@ -198,7 +198,7 @@ CONFIG_DM_VERITY=y
 
 ## 7.6 片段三：`docker.config`
 
-**文件位置**：`buildroot-external/kernel/v6.12.y/docker.config`  
+**文件位置**：`buildroot-external/kernel/v6.18.y/docker.config`  
 **职责**：为 Docker 容器引擎提供所需的内核特性
 
 ### 控制组（cgroups）
@@ -257,7 +257,7 @@ OverlayFS 是 Docker 默认存储驱动的基础，容器对文件的写操作�
 
 ## 7.7 片段四：`device-support.config`
 
-**文件位置**：`buildroot-external/kernel/v6.12.y/device-support.config`  
+**文件位置**：`buildroot-external/kernel/v6.18.y/device-support.config`  
 **职责**：通用 USB 设备和蓝牙 HCI 支持
 
 ### USB Gadget
@@ -314,7 +314,7 @@ CONFIG_BT_HCIBTSDIO=m        # SDIO BT（通用）
 
 ## 7.8 片段五：`device-support-wireless.config`
 
-**文件位置**：`buildroot-external/kernel/v6.12.y/device-support-wireless.config`  
+**文件位置**：`buildroot-external/kernel/v6.18.y/device-support-wireless.config`  
 **职责**：主流 USB/SDIO WiFi 芯片驱动
 
 ```kconfig
@@ -371,7 +371,7 @@ CONFIG_MMC_SDHCI_OF_DWCMSHC=y
 
 ### 7.9.1 CPU 调频策略覆盖
 
-前面两个片段（`kernel-arm64-rockchip.config` 和 `hassos.config`）均设置了：
+前面两个片段（`kernel-arm64-rockchip.config` 和 `haos.config`）均设置了：
 ```kconfig
 CONFIG_CPU_FREQ_DEFAULT_GOV_ONDEMAND=y
 ```
@@ -447,7 +447,7 @@ sdmmc1: mmc@fe2c0000 {
 
 以下表格展示关键选项在各片段之间的覆盖关系（`✓` = 启用，`✗` = 禁用，`-` = 未提及，**粗体**为最终生效值）：
 
-| 配置选项 | rockchip | hassos | docker | device-support | wireless | board（最终） |
+| 配置选项 | rockchip | haos | docker | device-support | wireless | board（最终） |
 |---|---|---|---|---|---|---|
 | `CPU_FREQ_DEFAULT_GOV_ONDEMAND` | ✓ | ✓ | - | - | - | **✗** |
 | `CPU_FREQ_DEFAULT_GOV_PERFORMANCE` | - | - | - | - | - | **✓** |
@@ -498,7 +498,7 @@ rock3c 内核由 **6 个片段叠加**配置，形成清晰的职责层次：
 ```
 kernel-arm64-rockchip.config   → 平台基础（Rockchip 驱动、ARM64 架构）
          ↓
-hassos.config                  → OS 特性（EROFS、ZRAM、AppArmor、LRU_GEN）
+haos.config                  → OS 特性（EROFS、ZRAM、AppArmor、LRU_GEN）
          ↓
 docker.config                  → 容器支持（cgroups、namespaces、netfilter、OverlayFS）
          ↓

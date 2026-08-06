@@ -38,11 +38,11 @@ HAOS-CN README 明确列出了插件源替换：
 
 ## 4.3 HACS 自动安装
 
-**文件路径**：`buildroot-external/rootfs-overlay/usr/sbin/hassos-cli`（HAOS-CN 版本）
+**文件路径**：`buildroot-external/rootfs-overlay/usr/sbin/haos-cli`（HAOS-CN 版本）
 
 **状态**：仓库可见 ✅
 
-HAOS-CN 的 `hassos-cli` 中包含 HACS 自动安装逻辑：
+HAOS-CN 的 `haos-cli` 中包含 HACS 自动安装逻辑：
 
 ```sh
 hacs() {

@@ -106,13 +106,13 @@ sonoff/ihost/rootfs-overlay/
 └── etc/udev/rules.d/99-ch34x.rules        # CH34x USB 串口规则
 ```
 
-### hassos-hook.sh
+### haos-hook.sh
 
 ```bash
-hassos_pre_image() {
+haos_pre_image() {
     # 标准 Rockchip 镜像生成前处理
 }
-hassos_post_image() {
+haos_post_image() {
     # 标准 Rockchip 镜像生成后处理
 }
 disk_size_fixup() {
@@ -236,7 +236,7 @@ SUPERVISOR_ARCH=aarch64
 
 ```makefile
 # ap6256-firmware.mk
-AP6256_FIRMWARE_SITE = $(BR2_EXTERNAL_HASSOS_PATH)/package/ap6256-firmware/firmware
+AP6256_FIRMWARE_SITE = $(BR2_EXTERNAL_HAOS_PATH)/package/ap6256-firmware/firmware
 AP6256_FIRMWARE_SITE_METHOD = local
 ```
 
@@ -270,4 +270,4 @@ HAOS-CN 的 RK3566 板级补丁和固件包可作为 him fork 扩展更多 RK356
 
 ## 6.6 HAOS-CN 与上游内核配置差异
 
-HAOS-CN 的 `kernel/hassos.config`、`kernel/docker.config`、`kernel/device-support.config` 三个全局 fragment 与上游 HAOS 完全一致，无修改。所有内核定制均在板级 `kernel.config` 和 `kernel-rockchip.config` 中完成。
+HAOS-CN 的 `kernel/haos.config`、`kernel/docker.config`、`kernel/device-support.config` 三个全局 fragment 与上游 HAOS 完全一致，无修改。所有内核定制均在板级 `kernel.config` 和 `kernel-rockchip.config` 中完成。

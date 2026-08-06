@@ -766,7 +766,7 @@ sha256sum /cache/dl/xxx.tar.gz
 | `haos_<board>-<ver>.img.xz` | xz 压缩磁盘镜像 | 最终发布格式，用于烧录 SD 卡 / eMMC。原始 `.img` 在压缩后被删除，仅保留 `.img.xz` |
 | `haos_<board>-<ver>.raucb` | RAUC 签名更新包 | 用于 OTA 空中升级 |
 
-不同目标平台的 `hassos-hook.sh` 决定了最终输出哪些格式。单板机（树莓派、Orange Pi、ODROID 等）统一输出 `.img.xz`；虚拟化平台额外输出对应的虚拟磁盘格式：
+不同目标平台的 `haos-hook.sh` 决定了最终输出哪些格式。单板机（树莓派、Orange Pi、ODROID 等）统一输出 `.img.xz`；虚拟化平台额外输出对应的虚拟磁盘格式：
 
 | 目标平台 | 额外输出格式 |
 |----------|-------------|

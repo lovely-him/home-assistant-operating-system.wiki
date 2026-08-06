@@ -16,7 +16,7 @@ HAOS-CN 的 README 宣传了大量优化功能，但经过仓库文件逐一对�
 ### 仓库中可见的定制（3 类）
 
 1. **`daemon.json`** — Docker 镜像源列表（12 个中国镜像）
-2. **`hassos-cli`** — 替换为含 HACS 自动安装 + 连通性检测 + 赞助信息的版本
+2. **`haos-cli`** — 替换为含 HACS 自动安装 + 连通性检测 + 赞助信息的版本
 3. **3 个板级支持** — Sonoff iHost、Panther X2、OrangePi CM4（含 defconfig、补丁、固件包）
 
 ### 仓库中不可见、由外部构建脚本实现的修改
@@ -43,7 +43,7 @@ board/          → arm-uefi, hardkernel, khadas, nabucasa, orangepi, pc, raspbe
 bootloader/     → 引导加载器配置
 configs/        → 官方板级 defconfig（通过 Glob 搜索在 output/ 中）
 genimage/       → 磁盘镜像生成配置
-kernel/v6.12.y/ → 内核版本配置片段
+kernel/v6.18.y/ → 内核版本配置片段
 ota/            → RAUC OTA 配置模板
 package/        → 20+ 自定义包（hassio, os-agent, gasket, hailo 等）
 patches/        → grub2, libglib2, linux, rauc, systemd, uboot, uboot-tools
@@ -56,9 +56,9 @@ scripts/        → 构建脚本（post-build.sh, post-image.sh 等）
 ```
 board/          → orangepi/orangepi-cm4, panther/x2, sonoff/ihost（仅 3 个新板级）
 configs/        → ihost_defconfig, orangepi_cm4_defconfig, panther_x2_defconfig
-kernel/         → hassos.config, docker.config, device-support.config（3 个片段）
+kernel/         → haos.config, docker.config, device-support.config（3 个片段）
 package/        → ap6236_firmware, ap6256_firmware, matter（仅 3 个新包）
-rootfs-overlay/ → etc/docker/daemon.json, usr/sbin/hassos-cli（仅 2 个文件）
+rootfs-overlay/ → etc/docker/daemon.json, usr/sbin/haos-cli（仅 2 个文件）
 ```
 
 > HAOS-CN 没有 `bootloader/`、`genimage/`、`ota/`、`patches/`、`scripts/` 目录。这些由上游官方仓库提供，HAOS-CN 仅叠加增量内容。

@@ -273,10 +273,10 @@ make ARCH=arm64 rockchip/rk3566-rock-3c.dtb
 → 复制到 output/images/rk3566-rock-3c.dtb
 ```
 
-**部署到 boot 分区**：`board/rockchips/rk3566_rock3c/hassos-hook.sh` 中的 `hassos_pre_image()` 函数：
+**部署到 boot 分区**：`board/rockchips/rk3566_rock3c/haos-hook.sh` 中的 `haos_pre_image()` 函数：
 
 ```sh
-function hassos_pre_image() {
+function haos_pre_image() {
     local BOOT_DATA="$(path_boot_dir)"
     cp "${BINARIES_DIR}/boot.scr" "${BOOT_DATA}/boot.scr"
     cp "${BINARIES_DIR}"/*.dtb "${BOOT_DATA}/"          # ← 复制所有 dtb 到 boot 分区

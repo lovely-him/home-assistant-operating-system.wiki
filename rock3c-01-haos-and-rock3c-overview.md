@@ -115,7 +115,7 @@ buildroot-external/
 │       ├── uboot.config              ← (第05章) 板级 U-Boot 配置碎片（空）
 │       ├── boot-env.txt              ← (第05章) 用户可修改的启动参数模板
 │       ├── cmdline.txt               ← (第05章) 内核命令行（earlycon/console）
-│       ├── hassos-hook.sh            ← (第09章) 镜像构建前后钩子函数
+│       ├── haos-hook.sh            ← (第09章) 镜像构建前后钩子函数
 │       ├── image-spl-spl.cfg         ← (第04章、第08章) SPL 镜像内容
 │       └── partition-spl-spl.cfg     ← (第04章、第08章) SPL 分区布局
 └── package/
@@ -127,7 +127,7 @@ buildroot-external/
 ```
 buildroot-external/
 ├── meta                              ← HAOS 版本号定义（17.1）
-├── kernel/v6.12.y/*.config           ← (第07章) 内核配置碎片
+├── kernel/v6.18.y/*.config           ← (第07章) 内核配置碎片
 ├── bootloader/uboot.config           ← (第05章) U-Boot 通用配置碎片
 ├── genimage/*.cfg                    ← (第08章) 磁盘镜像模板
 ├── ota/system.conf.gtpl              ← (第10章) RAUC 系统配置模板

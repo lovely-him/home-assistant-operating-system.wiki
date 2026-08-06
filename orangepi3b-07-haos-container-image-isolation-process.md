@@ -199,14 +199,14 @@ APPARMOR_URL="https://lovely-him.github.io/version/apparmor_${channel}.txt"
 
 ### 1.4 运行时 Supervisor 镜像来源
 
-文件：`rootfs-overlay/usr/sbin/hassos-supervisor:16`
+文件：`rootfs-overlay/usr/sbin/haos-supervisor:16`
 ```bash
 SUPERVISOR_IMAGE="ghcr.io/home-assistant/${SUPERVISOR_ARCH}-hassio-supervisor"
 →
 SUPERVISOR_IMAGE="ghcr.io/lovely-him/${SUPERVISOR_ARCH}-hassio-supervisor"
 ```
 
-文件：`rootfs-overlay/usr/sbin/hassos-supervisor:51`
+文件：`rootfs-overlay/usr/sbin/haos-supervisor:51`
 ```bash
 https://version.home-assistant.io/stable.json
 →
@@ -215,7 +215,7 @@ https://lovely-him.github.io/version/stable.json
 
 ### 1.5 运行时 AppArmor 来源
 
-文件：`rootfs-overlay/usr/libexec/hassos-apparmor:4`
+文件：`rootfs-overlay/usr/libexec/haos-apparmor:4`
 ```bash
 APPARMOR_URL="https://version.home-assistant.io/apparmor.txt"
 →

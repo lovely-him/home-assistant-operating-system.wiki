@@ -150,7 +150,7 @@ RAUC bundle 格式为 `verity`，表示包内容使用 `dm-verity` 哈希树保�
 - 安装时，RAUC 实时验证读取到的每个数据块是否与哈希匹配
 - 任何位翻转或传输错误都会被检测到并中止安装
 
-这是第七章 `hassos.config` 中 `CONFIG_DM_VERITY=y` 的使用场景。
+这是第七章 `haos.config` 中 `CONFIG_DM_VERITY=y` 的使用场景。
 
 ### `hooks=install-check;`（全局）
 

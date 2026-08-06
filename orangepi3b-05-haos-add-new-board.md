@@ -90,13 +90,13 @@ SUPERVISOR_ARCH=aarch64
 - `BOOT_ENV_SIZE`：U-Boot 环境变量存储大小
 - `SUPERVISOR_MACHINE` / `SUPERVISOR_ARCH`：传递给 Home Assistant Supervisor 的机器标识和架构
 
-**hassos-hook.sh** — 构建钩子脚本，定义 `hassos_pre_image` 和 `hassos_post_image` 两个函数：
+**haos-hook.sh** — 构建钩子脚本，定义 `haos_pre_image` 和 `haos_post_image` 两个函数：
 
 ```bash
 #!/bin/bash
 # shellcheck disable=SC2155
 
-function hassos_pre_image() {
+function haos_pre_image() {
     local BOOT_DATA="$(path_boot_dir)"
 
     cp "${BINARIES_DIR}/boot.scr" "${BOOT_DATA}/boot.scr"
@@ -106,13 +106,13 @@ function hassos_pre_image() {
     cp "${BOARD_DIR}/cmdline.txt" "${BOOT_DATA}/cmdline.txt"
 }
 
-function hassos_post_image() {
+function haos_post_image() {
     convert_disk_image_xz
 }
 ```
 
-- `hassos_pre_image`：将 boot.scr、设备树、配置文件复制到 boot 分区
-- `hassos_post_image`：将最终磁盘镜像压缩为 xz 格式
+- `haos_pre_image`：将 boot.scr、设备树、配置文件复制到 boot 分区
+- `haos_post_image`：将最终磁盘镜像压缩为 xz 格式
 
 **kernel.config** — 内核配置片段，补充板级特定的内核选项：
 

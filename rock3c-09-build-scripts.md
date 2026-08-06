@@ -10,9 +10,9 @@ Buildroot 在构建末期提供了两个钩子点，通过 defconfig 中的配�
 
 ```kconfig
 # rock3c_defconfig 中的配置（第三章已列出）
-BR2_ROOTFS_POST_BUILD_SCRIPT="${BR2_EXTERNAL_HASSOS_PATH}/scripts/post-build.sh"
-BR2_ROOTFS_POST_IMAGE_SCRIPT="${BR2_EXTERNAL_HASSOS_PATH}/scripts/post-image.sh"
-BR2_ROOTFS_POST_SCRIPT_ARGS="${BR2_EXTERNAL_HASSOS_PATH}/board/rockchips/rk3566_rock3c ${BR2_EXTERNAL_HASSOS_PATH}/board/rockchips/rk3566_rock3c/hassos-hook.sh"
+BR2_ROOTFS_POST_BUILD_SCRIPT="${BR2_EXTERNAL_HAOS_PATH}/scripts/post-build.sh"
+BR2_ROOTFS_POST_IMAGE_SCRIPT="${BR2_EXTERNAL_HAOS_PATH}/scripts/post-image.sh"
+BR2_ROOTFS_POST_SCRIPT_ARGS="${BR2_EXTERNAL_HAOS_PATH}/board/rockchips/rk3566_rock3c ${BR2_EXTERNAL_HAOS_PATH}/board/rockchips/rk3566_rock3c/haos-hook.sh"
 ```
 
 两个脚本的**触发时机**不同：
@@ -40,7 +40,7 @@ buildroot-external/scripts/
 └── rauc.sh               ← RAUC 签名配置（post-build.sh source）
 
 buildroot-external/board/rockchips/rk3566_rock3c/
-└── hassos-hook.sh        ← 板级钩子（post-image.sh 运行时 source）
+└── haos-hook.sh        ← 板级钩子（post-image.sh 运行时 source）
 ```
 
 所有函数都以 `source` 方式加载，而不是子进程调用，因此函数能直接读写父脚本中已导出的环境变量（如 `$TARGET_DIR`、`$BINARIES_DIR`、`$HOST_DIR`），无需重复传参。
@@ -51,23 +51,23 @@ buildroot-external/board/rockchips/rk3566_rock3c/
 
 Buildroot 调用方式：
 ```bash
-${BR2_EXTERNAL_HASSOS_PATH}/scripts/post-build.sh \
+${BR2_EXTERNAL_HAOS_PATH}/scripts/post-build.sh \
     "${TARGET_DIR}" \
-    "${BR2_EXTERNAL_HASSOS_PATH}/board/rockchips/rk3566_rock3c" \
-    "${BR2_EXTERNAL_HASSOS_PATH}/board/rockchips/rk3566_rock3c/hassos-hook.sh"
+    "${BR2_EXTERNAL_HAOS_PATH}/board/rockchips/rk3566_rock3c" \
+    "${BR2_EXTERNAL_HAOS_PATH}/board/rockchips/rk3566_rock3c/haos-hook.sh"
 ```
 
 ### 9.3.1 环境初始化
 
 ```bash
-. "${BR2_EXTERNAL_HASSOS_PATH}/meta"    # 加载全局版本变量
+. "${BR2_EXTERNAL_HAOS_PATH}/meta"    # 加载全局版本变量
 . "${BOARD_DIR}/meta"                   # 加载板级参数
 ```
 
 合并加载后，脚本可以使用：
 - `VERSION_MAJOR=17`、`VERSION_MINOR=1`（来自全局 meta）
 - `BOARD_ID=rock3c`、`SUPERVISOR_MACHINE=qemuarm-64`（来自板级 meta）
-- `HASSOS_NAME="Home Assistant OS"`、`HASSOS_ID="haos"`（来自全局 meta）
+- `HAOS_NAME="Home Assistant OS"`、`HAOS_ID="haos"`（来自全局 meta）
 - `DEPLOYMENT="production"`（来自全局 meta）
 
 ### 9.3.2 `fix_rootfs()`：清理无用内容
@@ -146,13 +146,13 @@ function install_tini_docker() {
 
 ```bash
 (
-    echo "NAME=\"${HASSOS_NAME}\""
-    echo "VERSION=\"$(hassos_version) (${BOARD_NAME})\""
-    echo "ID=${HASSOS_ID}"
-    echo "VERSION_ID=$(hassos_version)"
-    echo "PRETTY_NAME=\"${HASSOS_NAME} $(hassos_version)\""
-    echo "CPE_NAME=cpe:2.3:o:home-assistant:${HASSOS_ID}:$(hassos_version):*:${DEPLOYMENT}:*:*:*:${BOARD_ID}:*"
-    echo "VARIANT=\"${HASSOS_NAME} ${BOARD_NAME}\""
+    echo "NAME=\"${HAOS_NAME}\""
+    echo "VERSION=\"$(haos_version) (${BOARD_NAME})\""
+    echo "ID=${HAOS_ID}"
+    echo "VERSION_ID=$(haos_version)"
+    echo "PRETTY_NAME=\"${HAOS_NAME} $(haos_version)\""
+    echo "CPE_NAME=cpe:2.3:o:home-assistant:${HAOS_ID}:$(haos_version):*:${DEPLOYMENT}:*:*:*:${BOARD_ID}:*"
+    echo "VARIANT=\"${HAOS_NAME} ${BOARD_NAME}\""
     echo "VARIANT_ID=${BOARD_ID}"
     echo "SUPERVISOR_MACHINE=${SUPERVISOR_MACHINE}"
     echo "SUPERVISOR_ARCH=${SUPERVISOR_ARCH}"
@@ -175,7 +175,7 @@ SUPERVISOR_MACHINE=qemuarm-64
 SUPERVISOR_ARCH=aarch64
 ```
 
-`hassos_version()` 函数定义在 `name.sh`，根据 `VERSION_SUFFIX` 是否为空拼接版本号：当前为 `"17.1"`。
+`haos_version()` 函数定义在 `name.sh`，根据 `VERSION_SUFFIX` 是否为空拼接版本号：当前为 `"17.1"`。
 
 **`SUPERVISOR_MACHINE=qemuarm-64`** 这一项值得细看：Home Assistant Supervisor 通过读取这个字段来决定下载哪种架构的 Docker 镜像。Rock3C 是 aarch64，QEMU ARM64 镜像可以在上面直接运行（不是虚拟化），因此使用 `qemuarm-64` 作为 machine ID 来复用这一套已经充分测试的镜像。
 
@@ -205,7 +205,7 @@ function prepare_rauc_signing() {
 
     if [ ! -f "${key}" ]; then
         echo "Generating a self-signed certificate for development"
-        "${BR2_EXTERNAL_HASSOS_PATH}"/scripts/generate-signing-key.sh "${cert}" "${key}"
+        "${BR2_EXTERNAL_HAOS_PATH}"/scripts/generate-signing-key.sh "${cert}" "${key}"
     fi
 }
 ```
@@ -218,12 +218,12 @@ RAUC 要求 OTA 包必须用证书签名。如果构建环境中没有 `/build/k
 function write_rauc_config() {
     mkdir -p "${TARGET_DIR}/etc/rauc"
     local ota_compatible
-    ota_compatible="$(hassos_rauc_compatible)"   # = "haos-rock3c"
+    ota_compatible="$(haos_rauc_compatible)"   # = "haos-rock3c"
     export ota_compatible
     export BOOTLOADER PARTITION_TABLE_TYPE BOOT_SPL
     (
         "${HOST_DIR}/bin/tempio" \
-            -template "${BR2_EXTERNAL_HASSOS_PATH}/ota/system.conf.gtpl"
+            -template "${BR2_EXTERNAL_HAOS_PATH}/ota/system.conf.gtpl"
     ) > "${TARGET_DIR}/etc/rauc/system.conf"
 }
 ```
@@ -235,9 +235,9 @@ function write_rauc_config() {
 ```bash
 function install_rauc_certs() {
     if [ "${DEPLOYMENT}" == "development" ]; then
-        cp "${BR2_EXTERNAL_HASSOS_PATH}/ota/dev-ca.pem" "${TARGET_DIR}/etc/rauc/keyring.pem"
+        cp "${BR2_EXTERNAL_HAOS_PATH}/ota/dev-ca.pem" "${TARGET_DIR}/etc/rauc/keyring.pem"
     else
-        cp "${BR2_EXTERNAL_HASSOS_PATH}/ota/rel-ca.pem" "${TARGET_DIR}/etc/rauc/keyring.pem"
+        cp "${BR2_EXTERNAL_HAOS_PATH}/ota/rel-ca.pem" "${TARGET_DIR}/etc/rauc/keyring.pem"
     fi
     # 如果使用自签名证书，也将其追加到 keyring
     if ! openssl verify -CAfile "...dev-ca.pem" -no-CApath "${cert}"; then
@@ -295,11 +295,11 @@ Buildroot 构建时将 `systemctl` 安装到宿主机 `HOST_DIR/bin`。`--root` 
 #!/bin/bash
 set -e
 
-SCRIPT_DIR=${BR2_EXTERNAL_HASSOS_PATH}/scripts
+SCRIPT_DIR=${BR2_EXTERNAL_HAOS_PATH}/scripts
 BOARD_DIR=${2}
 HOOK_FILE=${3}
 
-. "${BR2_EXTERNAL_HASSOS_PATH}/meta"
+. "${BR2_EXTERNAL_HAOS_PATH}/meta"
 . "${BOARD_DIR}/meta"
 
 . "${SCRIPT_DIR}/hdd-image.sh"
@@ -313,19 +313,19 @@ rm -rf "$(path_boot_dir)"    # 清空 output/images/boot/
 mkdir -p "$(path_boot_dir)"
 
 # Hook pre image build stuff
-hassos_pre_image             # 来自 hassos-hook.sh
+haos_pre_image             # 来自 haos-hook.sh
 
 # Disk & OTA
 create_disk_image            # 来自 hdd-image.sh
 
 # Hook post image build stuff
-hassos_post_image            # 来自 hassos-hook.sh
+haos_post_image            # 来自 haos-hook.sh
 ```
 
-### 9.4.2 `hassos_pre_image()`：填充 boot 目录
+### 9.4.2 `haos_pre_image()`：填充 boot 目录
 
 ```bash
-function hassos_pre_image() {
+function haos_pre_image() {
     local BOOT_DATA="$(path_boot_dir)"   # = output/images/boot/
 
     cp "${BINARIES_DIR}/boot.scr" "${BOOT_DATA}/boot.scr"  # 引导脚本
@@ -346,10 +346,10 @@ function hassos_pre_image() {
 
 `boot-env.txt` 是空文件，但在用户端可以通过串口进入 U-Boot 将自定义内核参数写入此文件（U-Boot 脚本中有 `fatload ... haos-config.txt; env import` 逻辑，详见第五章）。
 
-### 9.4.3 `hassos_post_image()`：压缩最终镜像
+### 9.4.3 `haos_post_image()`：压缩最终镜像
 
 ```bash
-function hassos_post_image() {
+function haos_post_image() {
     convert_disk_image_xz
 }
 ```
@@ -371,9 +371,9 @@ xz 压缩比极高的原因：3GB 磁盘中 data 分区（2GB）和 system1 分�
 
 ```
 buildroot-external/meta
-  └─ VERSION_MAJOR=17, VERSION_MINOR=1, HASSOS_ID="haos", DEPLOYMENT="production"
+  └─ VERSION_MAJOR=17, VERSION_MINOR=1, HAOS_ID="haos", DEPLOYMENT="production"
         │
-        ├─→ hassos_version() = "17.1"
+        ├─→ haos_version() = "17.1"
         │       └─→ IMAGE_NAME = "output/images/haos_rock3c-17.1"
         │       └─→ os-release: VERSION_ID=17.1
         │
@@ -423,12 +423,12 @@ post-build.sh（Buildroot → FS 镜像生成前）
   └─ systemctl preset-all    批量启用/禁用服务
 
 post-image.sh（Buildroot → 所有 FS 镜像生成后）
-  ├─ hassos_pre_image()      收集 boot 文件到 boot/ 目录
+  ├─ haos_pre_image()      收集 boot 文件到 boot/ 目录
   ├─ create_disk_image()     两阶段 genimage 生成磁盘镜像 + RAUC 包
-  └─ hassos_post_image()     xz 压缩最终磁盘镜像
+  └─ haos_post_image()     xz 压缩最终磁盘镜像
 ```
 
-移植新板卡时，只需要修改 `hassos-hook.sh` 中的两个函数：`hassos_pre_image()` 控制哪些文件进入 boot 分区，`hassos_post_image()` 控制最终镜像的格式（xz、gz、ova 等），通用构建逻辑不需要改动。
+移植新板卡时，只需要修改 `haos-hook.sh` 中的两个函数：`haos_pre_image()` 控制哪些文件进入 boot 分区，`haos_post_image()` 控制最终镜像的格式（xz、gz、ova 等），通用构建逻辑不需要改动。
 
 ---
 

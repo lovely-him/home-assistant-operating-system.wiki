@@ -248,7 +248,7 @@ Loading kernel from slot A...
 [    2.345678] EXT4-fs (mmcblk1p9): mounted data partition
 ```
 
-注意内核版本字符串包含 `-haos` 后缀，来自 `hassos.config` 中的 `CONFIG_LOCALVERSION="-haos"`。
+注意内核版本字符串包含 `-haos` 后缀，来自 `haos.config` 中的 `CONFIG_LOCALVERSION="-haos"`。
 
 ### 12.6.4 systemd 启动（10~30 秒）
 
@@ -494,7 +494,7 @@ grep CONFIG_MMC_SDHCI_OF_DWCMSHC output/build/linux-6.12.67/.config
 | 06 | 设备树 | `rk3566-rock-3c.dts` |
 | 07 | 内核配置片段 | `kernel/*.config`、`board/.../kernel.config` |
 | 08 | 分区布局与 genimage | `genimage/` 全部 `.cfg` 文件 |
-| 09 | 构建脚本 | `scripts/post-build.sh`、`post-image.sh`、`hassos-hook.sh` |
+| 09 | 构建脚本 | `scripts/post-build.sh`、`post-image.sh`、`haos-hook.sh` |
 | 10 | RAUC OTA | `ota/system.conf.gtpl`、`manifest.raucm.gtpl`、`rauc-hook` |
 | 11 | AIC8800 自定义软件包 | `package/aic8800/` 所有文件 |
 | 12 | 构建、烧录与验证 | 实操指南 |
@@ -504,7 +504,7 @@ grep CONFIG_MMC_SDHCI_OF_DWCMSHC output/build/linux-6.12.67/.config
 2. `buildroot-external/board/<vendor>/<board>/meta`（板级参数）
 3. `buildroot-external/board/<vendor>/<board>/uboot-boot.ush`（修改系统分区 UUID 和 DTB 文件名）
 4. `buildroot-external/board/<vendor>/<board>/kernel.config`（板级内核驱动差异）
-5. `buildroot-external/board/<vendor>/<board>/hassos-hook.sh`（boot 文件收集方式）
+5. `buildroot-external/board/<vendor>/<board>/haos-hook.sh`（boot 文件收集方式）
 6. 上游内核中添加或修改 `arch/arm64/boot/dts/rockchip/<board>.dts`
 
 这六类文件是"最小可用移植"的完整边界，所有通用逻辑（RAUC、Docker、AppArmor、EROFS、genimage 模板）都不需要修改。

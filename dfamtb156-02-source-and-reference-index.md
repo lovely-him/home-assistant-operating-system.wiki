@@ -12,7 +12,7 @@
 | `buildroot-external/board/rk3566_dfamtb156/kernel.config` | 板级内核配置片段 |
 | `buildroot-external/board/rk3566_dfamtb156/uboot.config` | U-Boot 配置片段 |
 | `buildroot-external/board/rk3566_dfamtb156/uboot-boot.ush` | U-Boot 启动脚本，包含 A/B 启动逻辑和 root PARTUUID |
-| `buildroot-external/board/rk3566_dfamtb156/hassos-hook.sh` | 镜像前后处理钩子 |
+| `buildroot-external/board/rk3566_dfamtb156/haos-hook.sh` | 镜像前后处理钩子 |
 | `buildroot-external/board/rk3566_dfamtb156/rk3566-dfamtb156.dts` | 当前板级自定义 DTS |
 
 ## 2. 本目录内材料

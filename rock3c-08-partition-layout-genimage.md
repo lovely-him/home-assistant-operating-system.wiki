@@ -75,7 +75,7 @@ hdimage {
 ```bash
 genimage \
   --rootpath "$(path_boot_dir)" \
-  --includepath "${BOARD_DIR}:${BR2_EXTERNAL_HASSOS_PATH}/genimage" \
+  --includepath "${BOARD_DIR}:${BR2_EXTERNAL_HAOS_PATH}/genimage" \
   --config images-boot.cfg
 ```
 
@@ -89,7 +89,7 @@ genimage \
 ```bash
 genimage \
   --rootpath "${ROOTPATH_TMP}" \
-  --includepath "${BOARD_DIR}:${BR2_EXTERNAL_HASSOS_PATH}/genimage"
+  --includepath "${BOARD_DIR}:${BR2_EXTERNAL_HAOS_PATH}/genimage"
   # 无 --config，默认使用 genimage.cfg
 ```
 
@@ -376,7 +376,7 @@ haos_rock3c-17.1.img.xz 1.1GB   ← 完整磁盘镜像（xz 高比例压缩）
 genimage 调用中的关键参数：
 
 ```bash
---includepath "${BOARD_DIR}:${BR2_EXTERNAL_HASSOS_PATH}/genimage"
+--includepath "${BOARD_DIR}:${BR2_EXTERNAL_HAOS_PATH}/genimage"
 ```
 
 两个路径以冒号分隔，genimage 依次在这两个目录中查找 `include()` 引用的文件：
@@ -386,7 +386,7 @@ genimage 调用中的关键参数：
    - `partition-spl-spl.cfg`（SPL 分区布局）
    - 如果有板级 `genimage.cfg` 也从这里加载
    
-2. `${BR2_EXTERNAL_HASSOS_PATH}/genimage/`：**通用文件兜底**
+2. `${BR2_EXTERNAL_HAOS_PATH}/genimage/`：**通用文件兜底**
    - `hdimage-hybrid.cfg`、`partitions-os-hybrid.cfg` 等
 
 这种搜索顺序使得不同板卡可以通过在自己的 `BOARD_DIR` 中放置同名文件来覆盖通用模板的行为，而大多数板卡共享相同的分区结构定义。
@@ -413,4 +413,4 @@ rock3c 磁盘镜像的生成分为两个阶段：
 
 ---
 
-**下一章**：[第九章：构建脚本解析](rock3c-09-build-scripts) — 解析 `post-build.sh`、`post-image.sh`、`hassos-hook.sh` 三层脚本如何协作，将根文件系统从原始 buildroot 输出转化为可引导的 HAOS 系统。
+**下一章**：[第九章：构建脚本解析](rock3c-09-build-scripts) — 解析 `post-build.sh`、`post-image.sh`、`haos-hook.sh` 三层脚本如何协作，将根文件系统从原始 buildroot 输出转化为可引导的 HAOS 系统。

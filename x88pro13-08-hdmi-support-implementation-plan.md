@@ -8,7 +8,7 @@
 
 ### ✓ 已具备的条件
 
-1. **内核驱动配置**（buildroot-external/kernel/v6.12.y/kernel-arm64-rockchip.config）：
+1. **内核驱动配置**（buildroot-external/kernel/v6.18.y/kernel-arm64-rockchip.config）：
    - DRM/KMS 框架：`CONFIG_DRM=m`
    - Rockchip 显示驱动：`CONFIG_DRM_ROCKCHIP=m`
    - VOP2 支持：`CONFIG_ROCKCHIP_VOP2=y`

@@ -72,7 +72,7 @@ Docker 容器与宿主机共享同一个 Linux 内核，但拥有独立的文件
 
 ### 2.3 Supervisor 的角色
 
-Supervisor 是 HAOS 的核心管理程序，由 `hassos-supervisor` 脚本（`rootfs-overlay/usr/sbin/hassos-supervisor`）启动。它的职责：
+Supervisor 是 HAOS 的核心管理程序，由 `haos-supervisor` 脚本（`rootfs-overlay/usr/sbin/haos-supervisor`）启动。它的职责：
 
 - 下载、更新、启动、停止其他容器（包括 Core）
 - 管理用户安装的 Add-on
@@ -163,7 +163,7 @@ Machine type 在构建时和运行时分别由不同的配置项控制，作用�
 ```makefile
 # hassio.mk:31-34
 $(foreach image,$(HASSIO_CONTAINER_IMAGES_ARCH),\
-    $(BR2_EXTERNAL_HASSOS_PATH)/package/hassio/fetch-container-image.sh \
+    $(BR2_EXTERNAL_HAOS_PATH)/package/hassio/fetch-container-image.sh \
         $(BR2_PACKAGE_HASSIO_ARCH) $(BR2_PACKAGE_HASSIO_MACHINE) ...
 ```
 
@@ -176,16 +176,16 @@ $(foreach image,$(HASSIO_CONTAINER_IMAGES_ARCH),\
 ```
 meta 文件
   → post-build.sh:34 写入 /usr/lib/os-release
-    → hassos-supervisor:9 通过 `. /etc/os-release` 读取
-      → hassos-supervisor:114 作为环境变量传给 Supervisor 容器
+    → haos-supervisor:9 通过 `. /etc/os-release` 读取
+      → haos-supervisor:114 作为环境变量传给 Supervisor 容器
         → Supervisor 用此值决定下载哪个 Core 镜像
 ```
 
 具体代码链路：
 
 1. `post-build.sh:34`：`echo "SUPERVISOR_MACHINE=${SUPERVISOR_MACHINE}"` 写入 os-release
-2. `hassos-supervisor:9`：`. /etc/os-release` 加载变量
-3. `hassos-supervisor:114`：`-e SUPERVISOR_MACHINE=${SUPERVISOR_MACHINE}` 传入容器
+2. `haos-supervisor:9`：`. /etc/os-release` 加载变量
+3. `haos-supervisor:114`：`-e SUPERVISOR_MACHINE=${SUPERVISOR_MACHINE}` 传入容器
 
 ### 4.3 两者不一致时的后果
 
@@ -239,7 +239,7 @@ landingpage 是一个极小的 Go 程序（源码在 `home-assistant/landingpage
 设备首次启动后：
 
 1. systemd 启动 Docker 引擎
-2. `hassos-supervisor` 脚本启动 Supervisor 容器（构建时已打包）
+2. `haos-supervisor` 脚本启动 Supervisor 容器（构建时已打包）
 3. Supervisor 读取 `SUPERVISOR_MACHINE` 环境变量
 4. Supervisor 访问 `version.home-assistant.io` 获取最新 Core 版本号
 5. Supervisor 拉取 `ghcr.io/home-assistant/{machine}-homeassistant:{version}`
@@ -249,11 +249,11 @@ landingpage 是一个极小的 Go 程序（源码在 `home-assistant/landingpage
 
 | 镜像 | 首次启动 | 后续更新 | 管理者 |
 |------|---------|---------|--------|
-| Supervisor | 直接使用构建时打包的版本 | `hassos-supervisor` 脚本检查 `updater.json` 并拉取新版本 | OS 层脚本 |
+| Supervisor | 直接使用构建时打包的版本 | `haos-supervisor` 脚本检查 `updater.json` 并拉取新版本 | OS 层脚本 |
 | DNS/Audio/CLI/Multicast/Observer | 直接使用构建时打包的版本 | Supervisor 定期检查 `version.home-assistant.io`，发现新版本时拉取更新 | Supervisor |
 | Core | landingpage 被立即替换 | 同上，由 Supervisor 管理 | Supervisor |
 
-Supervisor 比较特殊：它不由自己管理，而是由 `hassos-supervisor` 脚本（`rootfs-overlay/usr/sbin/hassos-supervisor:42-67`）管理。脚本在每次启动时检查镜像是否存在，缺失时从 `updater.json` 读取版本号并 `docker pull`。
+Supervisor 比较特殊：它不由自己管理，而是由 `haos-supervisor` 脚本（`rootfs-overlay/usr/sbin/haos-supervisor:42-67`）管理。脚本在每次启动时检查镜像是否存在，缺失时从 `updater.json` 读取版本号并 `docker pull`。
 
 其余 5 个插件镜像（dns、audio、cli、multicast、observer）首次启动时不会被重新拉取，直接使用构建时打包的版本运行。只有当 Supervisor 在后续的定期更新检查中发现有新版本时，才会拉取替换。
 

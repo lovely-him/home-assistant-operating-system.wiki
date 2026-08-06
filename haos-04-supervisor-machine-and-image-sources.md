@@ -14,9 +14,9 @@ SUPERVISOR_MACHINE 的值从构建到运行经过以下链路：
 板级 meta 文件
   ↓ (post-build.sh:34 写入)
 /usr/lib/os-release
-  ↓ (hassos-supervisor:9 加载)
+  ↓ (haos-supervisor:9 加载)
 环境变量 SUPERVISOR_MACHINE
-  ↓ (hassos-supervisor:114 传入容器)
+  ↓ (haos-supervisor:114 传入容器)
 Supervisor 容器
   ↓ (查询 version.json)
 确定要拉取的 Core 镜像名
@@ -47,15 +47,15 @@ image_name=$(jq -e -r --arg image_json_name "${image_json_name}" \
 
 只有 core 和 supervisor 指向 `ghcr.io/lovely-him/`，其余 5 个插件仍使用官方源。
 
-### 运行时：hassos-supervisor
+### 运行时：haos-supervisor
 
-`hassos-supervisor:16` 硬编码了 supervisor 镜像地址：
+`haos-supervisor:16` 硬编码了 supervisor 镜像地址：
 
 ```bash
 SUPERVISOR_IMAGE="ghcr.io/lovely-him/${SUPERVISOR_ARCH}-hassio-supervisor"
 ```
 
-`hassos-supervisor:114` 将 `SUPERVISOR_MACHINE` 作为环境变量传入 Supervisor 容器：
+`haos-supervisor:114` 将 `SUPERVISOR_MACHINE` 作为环境变量传入 Supervisor 容器：
 
 ```bash
 -e SUPERVISOR_MACHINE=${SUPERVISOR_MACHINE} \
@@ -73,7 +73,7 @@ Supervisor 容器启动后，根据 `SUPERVISOR_MACHINE` 的值从 version.json 
 | `SUPERVISOR_ARCH` | `aarch64`（板级 meta 文件） |
 | 版本服务器 | `lovely-him.github.io/version/`（hassio.mk:12） |
 | Core 镜像 | `ghcr.io/lovely-him/orangepi3b-homeassistant`（version.json） |
-| Supervisor 镜像 | `ghcr.io/lovely-him/aarch64-hassio-supervisor`（version.json + hassos-supervisor:16） |
+| Supervisor 镜像 | `ghcr.io/lovely-him/aarch64-hassio-supervisor`（version.json + haos-supervisor:16） |
 | 插件镜像 | `ghcr.io/home-assistant/aarch64-hassio-*`（version.json，官方源） |
 
 维护负担：
@@ -95,9 +95,9 @@ Home Assistant supervised-installer 官方文档明确说明：`qemuarm-64` 是 
 | `SUPERVISOR_MACHINE` | `orangepi3b` | `qemuarm-64` |
 | version.json `images.core` | `ghcr.io/lovely-him/{machine}-homeassistant` | `ghcr.io/home-assistant/{machine}-homeassistant` |
 | version.json `images.supervisor` | `ghcr.io/lovely-him/{arch}-hassio-supervisor` | `ghcr.io/home-assistant/{arch}-hassio-supervisor` |
-| hassos-supervisor:16 | `ghcr.io/lovely-him/...` | `ghcr.io/home-assistant/...` |
+| haos-supervisor:16 | `ghcr.io/lovely-him/...` | `ghcr.io/home-assistant/...` |
 | dind-import-containers.sh:23 | `ghcr.io/lovely-him/...` | `ghcr.io/home-assistant/...` |
-| hassos-supervisor:51 | `lovely-him.github.io/version/...` | `version.home-assistant.io/...`（或保留自定义） |
+| haos-supervisor:51 | `lovely-him.github.io/version/...` | `version.home-assistant.io/...`（或保留自定义） |
 
 替代方案下的镜像拉取结果：
 
@@ -121,14 +121,14 @@ Home Assistant supervised-installer 官方文档明确说明：`qemuarm-64` 是 
 ## 6. 需改动的文件清单（如切换到替代方案）
 
 1. `buildroot-external/board/rockchips/rk3566_orangepi3b/meta` — `SUPERVISOR_MACHINE=orangepi3b` 改为 `SUPERVISOR_MACHINE=qemuarm-64`
-2. `buildroot-external/rootfs-overlay/usr/sbin/hassos-supervisor:16` — 还原为 `ghcr.io/home-assistant/`
-3. `buildroot-external/rootfs-overlay/usr/sbin/hassos-supervisor:51` — 还原为 `version.home-assistant.io`（或保留自定义版本服务器）
+2. `buildroot-external/rootfs-overlay/usr/sbin/haos-supervisor:16` — 还原为 `ghcr.io/home-assistant/`
+3. `buildroot-external/rootfs-overlay/usr/sbin/haos-supervisor:51` — 还原为 `version.home-assistant.io`（或保留自定义版本服务器）
 4. `buildroot-external/package/hassio/dind-import-containers.sh:23` — 还原为 `ghcr.io/home-assistant/`
 5. `buildroot-external/package/hassio/hassio.mk:12` — 还原为 `version.home-assistant.io`（或保留）
 6. `buildroot-external/package/hassio/create-data-partition.sh:12` — 还原为 `version.home-assistant.io`（或保留）
-7. `buildroot-external/rootfs-overlay/usr/libexec/hassos-apparmor:4` — 还原为 `version.home-assistant.io`（或保留）
+7. `buildroot-external/rootfs-overlay/usr/libexec/haos-apparmor:4` — 还原为 `version.home-assistant.io`（或保留）
 8. `lovely-him.github.io/version/stable.json` — `images.core` 和 `images.supervisor` 模板改回 `ghcr.io/home-assistant/`
 
 其中第 2-7 项的改动详情见笔记 2 第 3.2-3.5 节，此处仅列出需还原的文件。
 
-注意：版本服务器（hassio.mk:12、hassos-supervisor:51、create-data-partition.sh:12、hassos-apparmor:4）可以选择保留自定义地址 `lovely-him.github.io/version/`，用于控制更新节奏。此时只需修改 version.json 中的镜像模板，不需要还原这 4 处 URL。
+注意：版本服务器（hassio.mk:12、haos-supervisor:51、create-data-partition.sh:12、haos-apparmor:4）可以选择保留自定义地址 `lovely-him.github.io/version/`，用于控制更新节奏。此时只需修改 version.json 中的镜像模板，不需要还原这 4 处 URL。
