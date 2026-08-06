@@ -41,7 +41,7 @@ CONFIG_CPU_FREQ_DEFAULT_GOV_PERFORMANCE=y
 
 合并后结果：`CPU_FREQ_DEFAULT_GOV_PERFORMANCE=y`，前者被覆盖。
 
-这正是 rock3c `board/radxa/rock3c/kernel.config` 中的做法（详见 7.6 节）。
+这正是 rock3c `board/rockchips/rk3566_rock3c/kernel.config` 中的做法（详见 7.6 节）。
 
 ---
 
@@ -57,7 +57,7 @@ BR2_LINUX_KERNEL_CONFIG_FRAGMENT_FILES="\
     $(BR2_EXTERNAL_HASSOS_PATH)/kernel/v6.12.y/docker.config \
     $(BR2_EXTERNAL_HASSOS_PATH)/kernel/v6.12.y/device-support.config \
     $(BR2_EXTERNAL_HASSOS_PATH)/kernel/v6.12.y/device-support-wireless.config \
-    $(BR2_EXTERNAL_HASSOS_PATH)/board/radxa/rock3c/kernel.config"
+    $(BR2_EXTERNAL_HASSOS_PATH)/board/rockchips/rk3566_rock3c/kernel.config"
 ```
 
 Buildroot 的 `linux.mk` 在配置阶段：
@@ -68,7 +68,7 @@ Buildroot 的 `linux.mk` 在配置阶段：
 
 **`$(BR2_EXTERNAL_HASSOS_PATH)` 变量**由 `buildroot-external/external.desc` 中 `name: HASSOS` 派生（第二章有详细说明），展开为 `buildroot-external/` 的绝对路径。
 
-片段的**顺序决定优先级**：越靠后的片段优先级越高。因此板级片段 `board/radxa/rock3c/kernel.config` 放在最后，确保板级选项最终生效。
+片段的**顺序决定优先级**：越靠后的片段优先级越高。因此板级片段 `board/rockchips/rk3566_rock3c/kernel.config` 放在最后，确保板级选项最终生效。
 
 ---
 
@@ -347,9 +347,9 @@ CONFIG_RTL8188EU=m
 
 ---
 
-## 7.9 片段六：`board/radxa/rock3c/kernel.config`（板级覆盖）
+## 7.9 片段六：`board/rockchips/rk3566_rock3c/kernel.config`（板级覆盖）
 
-**文件位置**：`buildroot-external/board/radxa/rock3c/kernel.config`  
+**文件位置**：`buildroot-external/board/rockchips/rk3566_rock3c/kernel.config`  
 **职责**：最高优先级的 Rock3C 板级特化配置，覆盖前五个片段中的冲突项
 
 完整内容：
@@ -506,7 +506,7 @@ device-support.config          → 外设支持（USB、蓝牙 HCI UART/SDIO/USB
          ↓
 device-support-wireless.config → WiFi 驱动（主线驱动，不含 AIC8800）
          ↓
-board/radxa/rock3c/kernel.config  → 板级覆盖（性能调频、MMC_SDHCI_OF_DWCMSHC、禁用看门狗）
+board/rockchips/rk3566_rock3c/kernel.config  → 板级覆盖（性能调频、MMC_SDHCI_OF_DWCMSHC、禁用看门狗）
 ```
 
 **移植新板卡时的最小工作量**：只需创建 `board/<vendor>/<board>/kernel.config`，启用该板卡特有的控制器驱动，其余片段全部复用。AIC8800 树外模块的编译和安装则由独立的 Buildroot 软件包处理（第十一章）。

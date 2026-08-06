@@ -28,7 +28,7 @@ systemd 的启动状态信息（服务启动进度）只输出到 `/dev/console`
 唯一修改的文件：
 
 ```
-buildroot-external/board/orangepi/orangepi3b/cmdline.txt
+buildroot-external/board/rockchips/rk3566_orangepi3b/cmdline.txt
 ```
 
 该文件在 U-Boot 启动脚本 `uboot-boot.ush:38` 中被加载：
@@ -64,7 +64,7 @@ cmdline.txt 各参数说明：
 + console=tty0 console=ttyS2,1500000n8 loglevel=7 earlycon=uart8250,mmio32,0xfe660000
 ```
 
-修改后文件完整内容（`buildroot-external/board/orangepi/orangepi3b/cmdline.txt`）：
+修改后文件完整内容（`buildroot-external/board/rockchips/rk3566_orangepi3b/cmdline.txt`）：
 
 ```
 console=tty0 console=ttyS2,1500000n8 loglevel=7 earlycon=uart8250,mmio32,0xfe660000

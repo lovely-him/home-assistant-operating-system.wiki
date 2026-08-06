@@ -1,6 +1,6 @@
 # 第 02 章：从 green 板级文件出发的改动
 
-移植第一步是直接复制 `buildroot-external/board/nabucasa/green/` 下的所有文件到 `buildroot-external/board/radxa/rock2a/`，再逐文件修改。本章记录每个文件的对比结果：哪些可以原样保留，哪些必须修改，以及修改原因。
+移植第一步是直接复制 `buildroot-external/board/nabucasa/green/` 下的所有文件到 `buildroot-external/board/rockchips/rk3528a_rock2a/`，再逐文件修改。本章记录每个文件的对比结果：哪些可以原样保留，哪些必须修改，以及修改原因。
 
 ---
 

@@ -55,7 +55,7 @@
 ```
 buildroot-external/
 ├── configs/rock2a_defconfig
-├── board/radxa/rock2a/
+├── board/rockchips/rk3528a_rock2a/
 │   ├── meta                         # 板级元数据
 │   ├── boot-env.txt                 # haos-config.txt 内容（空）
 │   ├── cmdline.txt                  # 内核命令行

@@ -10,16 +10,16 @@ Orange Pi 3B + Waveshare SX1262 HAT 的 Meshtastic 集成已完成阶段一（x8
 
 | 操作 | 文件路径 |
 |------|---------|
-| 修改 | `buildroot-external/board/orangepi/orangepi3b/kernel.config` |
-| 创建 | `buildroot-external/board/orangepi/orangepi3b/patches/linux/0001-arm64-dts-rockchip-orangepi-3b-Enable-SPI3-and-UART7-for-Meshtastic.patch` |
+| 修改 | `buildroot-external/board/rockchips/rk3566_orangepi3b/kernel.config` |
+| 创建 | `buildroot-external/board/rockchips/rk3566_orangepi3b/patches/linux/0001-arm64-dts-rockchip-orangepi-3b-Enable-SPI3-and-UART7-for-Meshtastic.patch` |
 | 修改 | `buildroot-external/configs/orangepi3b_defconfig` |
-| 创建 | `buildroot-external/board/orangepi/orangepi3b/rootfs-overlay/etc/meshtasticd/config.yaml` |
+| 创建 | `buildroot-external/board/rockchips/rk3566_orangepi3b/rootfs-overlay/etc/meshtasticd/config.yaml` |
 
 ---
 
 ## Step 1: 内核配置 — 启用 SPI_SPIDEV
 
-**文件**: `buildroot-external/board/orangepi/orangepi3b/kernel.config`
+**文件**: `buildroot-external/board/rockchips/rk3566_orangepi3b/kernel.config`
 
 共享 rockchip 内核配置 (`kernel-arm64-rockchip.config`) 中 `CONFIG_SPI_SPIDEV=m`（模块）。由于 HAOS 使用 SquashFS 只读根分区，模块自动加载可能不可靠。在板级 kernel.config fragment 中覆盖为内建：
 
@@ -35,7 +35,7 @@ CONFIG_SPI_SPIDEV=y
 
 ### 2a. 创建板级 patches 目录和 Linux 内核补丁
 
-**创建**: `buildroot-external/board/orangepi/orangepi3b/patches/linux/0001-arm64-dts-rockchip-orangepi-3b-Enable-SPI3-and-UART7-for-Meshtastic.patch`
+**创建**: `buildroot-external/board/rockchips/rk3566_orangepi3b/patches/linux/0001-arm64-dts-rockchip-orangepi-3b-Enable-SPI3-and-UART7-for-Meshtastic.patch`
 
 RK3566 的 `rk356x.dtsi` 中 SPI3 节点（地址 0xfe640000）和 UART7 节点（地址 0xfe6b0000）默认 `status = "disabled"`。通过内核 DTS 补丁直接修改 `rk3566-orangepi-3b-v2.1.dts`，启用这两个外设。
 
@@ -54,10 +54,10 @@ RK3566 的 `rk356x.dtsi` 中 SPI3 节点（地址 0xfe640000）和 UART7 节点�
 在 `BR2_GLOBAL_PATCH_DIR` 中添加板级 patches 目录：
 
 ```
-BR2_GLOBAL_PATCH_DIR="$(BR2_EXTERNAL_HASSOS_PATH)/patches $(BR2_EXTERNAL_HASSOS_PATH)/board/orangepi/orangepi3b/patches"
+BR2_GLOBAL_PATCH_DIR="$(BR2_EXTERNAL_HASSOS_PATH)/patches $(BR2_EXTERNAL_HASSOS_PATH)/board/rockchips/rk3566_orangepi3b/patches"
 ```
 
-Buildroot 会在编译 Linux 内核时自动应用 `board/orangepi/orangepi3b/patches/linux/` 目录下的所有 `.patch` 文件。这种方式相比 DT overlay 的优势：
+Buildroot 会在编译 Linux 内核时自动应用 `board/rockchips/rk3566_orangepi3b/patches/linux/` 目录下的所有 `.patch` 文件。这种方式相比 DT overlay 的优势：
 - 无需运行时加载 overlay，SPI3 和 UART7 在内核启动时即可用
 - 无需 `haos-config.txt` 配置，避免 RAUC OTA 覆盖配置文件的问题
 - 板级硬件配置与软件包解耦，符合 Buildroot 架构设计
@@ -66,7 +66,7 @@ Buildroot 会在编译 Linux 内核时自动应用 `board/orangepi/orangepi3b/pa
 
 ## Step 3: config.yaml — meshtasticd 引脚映射配置
 
-**创建**: `buildroot-external/board/orangepi/orangepi3b/rootfs-overlay/etc/meshtasticd/config.yaml`
+**创建**: `buildroot-external/board/rockchips/rk3566_orangepi3b/rootfs-overlay/etc/meshtasticd/config.yaml`
 
 引脚映射基于 `3_0_hardware_peripheral_matching.md` §4 的最终映射表。
 

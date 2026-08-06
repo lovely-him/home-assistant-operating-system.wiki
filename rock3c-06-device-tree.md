@@ -273,7 +273,7 @@ make ARCH=arm64 rockchip/rk3566-rock-3c.dtb
 → 复制到 output/images/rk3566-rock-3c.dtb
 ```
 
-**部署到 boot 分区**：`board/radxa/rock3c/hassos-hook.sh` 中的 `hassos_pre_image()` 函数：
+**部署到 boot 分区**：`board/rockchips/rk3566_rock3c/hassos-hook.sh` 中的 `hassos_pre_image()` 函数：
 
 ```sh
 function hassos_pre_image() {

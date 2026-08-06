@@ -173,7 +173,7 @@ DTS 中引用的主线节点标签（`&gmac0`、`&sdhci`、`&sdmmc`、`&uart0`�
 
 | 文件 | 行 | 改动前 | 改动后 |
 |------|-----|--------|--------|
-| `board/orangepi/orangepi3b/meta` | 12 | `SUPERVISOR_MACHINE=orangepi3b` | `SUPERVISOR_MACHINE=qemuarm-64` |
+| `board/rockchips/rk3566_orangepi3b/meta` | 12 | `SUPERVISOR_MACHINE=orangepi3b` | `SUPERVISOR_MACHINE=qemuarm-64` |
 | `board/rk3528_tvbox_x88pro13/meta` | 12 | `SUPERVISOR_MACHINE=rk3528-tvbox-x88pro13` | `SUPERVISOR_MACHINE=qemuarm-64` |
 | `configs/orangepi3b_defconfig` | 164 | `BR2_PACKAGE_HASSIO_MACHINE="orangepi3b"` | `BR2_PACKAGE_HASSIO_MACHINE="qemuarm-64"` |
 | `configs/rk3528_tvbox_x88pro13_defconfig` | 129 | `BR2_PACKAGE_HASSIO_MACHINE="rk3528-tvbox-x88pro13"` | `BR2_PACKAGE_HASSIO_MACHINE="qemuarm-64"` |

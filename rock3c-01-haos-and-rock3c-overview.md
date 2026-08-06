@@ -153,7 +153,7 @@ output/images/
 └── rk3566-rock-3c.dtb         ← 编译后的设备树二进制
 ```
 
-完整磁盘镜像大小为 **3GB**（由 `board/radxa/rock3c/meta` 中 `DISK_SIZE=3G` 决定），压缩后（xz）约 300~400MB。
+完整磁盘镜像大小为 **3GB**（由 `board/rockchips/rk3566_rock3c/meta` 中 `DISK_SIZE=3G` 决定），压缩后（xz）约 300~400MB。
 
 ---
 

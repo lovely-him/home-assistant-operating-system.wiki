@@ -169,7 +169,7 @@ HA 发布新 Supervisor 版本时（约每月一次），手动运行 workflow �
 
 ### 1.1 Machine name 改为 orangepi3b
 
-文件：`board/orangepi/orangepi3b/meta:11`
+文件：`board/rockchips/rk3566_orangepi3b/meta:11`
 ```
 SUPERVISOR_MACHINE=odroid-m1  →  SUPERVISOR_MACHINE=orangepi3b
 ```

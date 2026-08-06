@@ -20,7 +20,7 @@ boot.scr（二进制格式，含校验头）
 
 ```kconfig
 BR2_PACKAGE_HOST_UBOOT_TOOLS_BOOT_SCRIPT=y
-BR2_PACKAGE_HOST_UBOOT_TOOLS_BOOT_SCRIPT_SOURCE="$(BR2_EXTERNAL_HASSOS_PATH)/board/radxa/rock3c/uboot-boot.ush"
+BR2_PACKAGE_HOST_UBOOT_TOOLS_BOOT_SCRIPT_SOURCE="$(BR2_EXTERNAL_HASSOS_PATH)/board/rockchips/rk3566_rock3c/uboot-boot.ush"
 ```
 
 ---
@@ -139,7 +139,7 @@ if test -e ${devtype} ${devnum}:${boot_partnum} haos-config.txt; then
 fi
 ```
 
-从 boot 分区的 `haos-config.txt` 读取用户自定义 U-Boot 环境变量（如自定义 `overlays`）。`board/radxa/rock3c/boot-env.txt` 是这个文件的模板，默认为空。
+从 boot 分区的 `haos-config.txt` 读取用户自定义 U-Boot 环境变量（如自定义 `overlays`）。`board/rockchips/rk3566_rock3c/boot-env.txt` 是这个文件的模板，默认为空。
 
 ### 3.5 读取内核 cmdline 追加参数
 
@@ -149,7 +149,7 @@ fileenv ${devtype} ${devnum}:${boot_partnum} ${ramdisk_addr_r} cmdline.txt cmdli
 
 `fileenv` 命令（需要 `CONFIG_CMD_FILEENV=y`）从 FAT 分区读取 `cmdline.txt` 文件内容，存入 `cmdline` 变量。
 
-`board/radxa/rock3c/cmdline.txt` 的内容是：
+`board/rockchips/rk3566_rock3c/cmdline.txt` 的内容是：
 
 ```
 console=tty0 console=ttyS2,1500000n8 loglevel=7 earlycon=uart8250,mmio32,0xfe660000

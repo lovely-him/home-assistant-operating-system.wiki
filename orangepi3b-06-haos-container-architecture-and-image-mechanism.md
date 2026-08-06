@@ -169,7 +169,7 @@ $(foreach image,$(HASSIO_CONTAINER_IMAGES_ARCH),\
 
 ### 4.2 运行时：SUPERVISOR_MACHINE
 
-定义在板级 `meta` 文件中（如 `board/orangepi/orangepi3b/meta:11`）。
+定义在板级 `meta` 文件中（如 `board/rockchips/rk3566_orangepi3b/meta:11`）。
 
 传递路径：
 

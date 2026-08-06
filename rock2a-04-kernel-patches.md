@@ -1,6 +1,6 @@
 # 第 04 章：内核补丁详解
 
-rock2a 在 `buildroot-external/board/radxa/rock2a/patches/linux/` 目录下共有 **14 个**内核补丁（编号 0002–0015，跳过 0001）。可分为三组：
+rock2a 在 `buildroot-external/board/rockchips/rk3528a_rock2a/patches/linux/` 目录下共有 **14 个**内核补丁（编号 0002–0015，跳过 0001）。可分为三组：
 
 | 组 | 补丁编号 | 来源 | 功能 |
 |----|----------|------|------|

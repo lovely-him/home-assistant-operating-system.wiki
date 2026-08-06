@@ -55,7 +55,7 @@ OpenWrt 已有完整的 meshtasticd 包实现，使用相同的 `env:buildroot` 
 **目标**：将 meshtasticd 完整集成到 HAOS 系统。
 
 **步骤**：
-1. 内核配置：在 `buildroot-external/board/orangepi/orangepi3b/kernel.config` 启用 SPI/GPIO/I2C 驱动
+1. 内核配置：在 `buildroot-external/board/rockchips/rk3566_orangepi3b/kernel.config` 启用 SPI/GPIO/I2C 驱动
 2. 设备树配置：创建 Device Tree Overlay 定义 SX1262 的硬件连接（SPI 总线、CS/RESET/BUSY/DIO1 引脚）
 3. 硬件配置：编写 `/etc/meshtasticd/config.yaml` 指定引脚映射和硬件参数
 4. 服务管理：创建 systemd 服务文件或 init 脚本，配置自动启动和权限

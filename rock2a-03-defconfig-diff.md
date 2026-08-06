@@ -8,8 +8,8 @@
 
 | 配置项 | green | rock2a | 说明 |
 |--------|-------|--------|------|
-| `BR2_GLOBAL_PATCH_DIR` | `...patches ...board/nabucasa/green/patches` | `...patches ...board/radxa/rock2a/patches` | 板级补丁目录，rock2a 有 14 个内核补丁 |
-| `BR2_ROOTFS_POST_SCRIPT_ARGS` | `board/nabucasa/green ...hassos-hook.sh` | `board/radxa/rock2a ...hassos-hook.sh` | 脚本参数中的板级目录路径 |
+| `BR2_GLOBAL_PATCH_DIR` | `...patches ...board/nabucasa/green/patches` | `...patches ...board/rockchips/rk3528a_rock2a/patches` | 板级补丁目录，rock2a 有 14 个内核补丁 |
+| `BR2_ROOTFS_POST_SCRIPT_ARGS` | `board/nabucasa/green ...hassos-hook.sh` | `board/rockchips/rk3528a_rock2a ...hassos-hook.sh` | 脚本参数中的板级目录路径 |
 | `BR2_LINUX_KERNEL_CONFIG_FRAGMENT_FILES` | `...green/kernel.config` | `...rock2a/kernel.config` | 板级内核配置片段 |
 | `BR2_PACKAGE_HOST_UBOOT_TOOLS_BOOT_SCRIPT_SOURCE` | `...green/uboot-boot.ush` | `...rock2a/uboot-boot.ush` | A/B 启动脚本源文件 |
 | `BR2_TARGET_UBOOT_CONFIG_FRAGMENT_FILES` | `...green/uboot.config` | `...rock2a/uboot.config` | U-Boot 额外配置片段 |

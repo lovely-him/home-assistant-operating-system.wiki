@@ -60,7 +60,7 @@ Orange Pi 3B 使用 RK3566，与 ODROID-M1S 相同，因此以 ODROID-M1S 为模
 
 ### 2.1 创建板级目录及文件
 
-路径：`buildroot-external/board/<厂商>/<板子>/`（本例为 `buildroot-external/board/orangepi/orangepi3b/`）
+路径：`buildroot-external/board/<厂商>/<板子>/`（本例为 `buildroot-external/board/rockchips/rk3566_orangepi3b/`）
 
 需要创建以下文件：
 
@@ -159,7 +159,7 @@ console=tty0
 **还需创建一个空的 `patches/` 目录**，因为 defconfig 中 `BR2_GLOBAL_PATCH_DIR` 引用了它：
 
 ```bash
-mkdir -p buildroot-external/board/orangepi/orangepi3b/patches
+mkdir -p buildroot-external/board/rockchips/rk3566_orangepi3b/patches
 ```
 
 ### 2.2 创建 defconfig
@@ -170,13 +170,13 @@ mkdir -p buildroot-external/board/orangepi/orangepi3b/patches
 
 | 配置项 | 模板值 (ODROID-M1S) | 新值 (Orange Pi 3B) |
 |--------|---------------------|---------------------|
-| `BR2_GLOBAL_PATCH_DIR` | `.../board/hardkernel/odroid-m1s/patches` | `.../board/orangepi/orangepi3b/patches` |
-| `BR2_ROOTFS_POST_SCRIPT_ARGS` | `.../board/hardkernel/odroid-m1s ...` | `.../board/orangepi/orangepi3b ...` |
-| `BR2_LINUX_KERNEL_CONFIG_FRAGMENT_FILES` | `.../board/hardkernel/odroid-m1s/kernel.config` | `.../board/orangepi/orangepi3b/kernel.config` |
+| `BR2_GLOBAL_PATCH_DIR` | `.../board/hardkernel/odroid-m1s/patches` | `.../board/rockchips/rk3566_orangepi3b/patches` |
+| `BR2_ROOTFS_POST_SCRIPT_ARGS` | `.../board/hardkernel/odroid-m1s ...` | `.../board/rockchips/rk3566_orangepi3b ...` |
+| `BR2_LINUX_KERNEL_CONFIG_FRAGMENT_FILES` | `.../board/hardkernel/odroid-m1s/kernel.config` | `.../board/rockchips/rk3566_orangepi3b/kernel.config` |
 | `BR2_LINUX_KERNEL_INTREE_DTS_NAME` | `rockchip/rk3566-odroid-m1s` | `rockchip/rk3566-orangepi-3b-v2.1` |
 | `BR2_TARGET_UBOOT_BOARD_DEFCONFIG` | `odroid-m1s-rk3566` | `orangepi-3b-rk3566` |
-| `BR2_TARGET_UBOOT_CONFIG_FRAGMENT_FILES` | `.../board/hardkernel/odroid-m1s/uboot.config` | `.../board/orangepi/orangepi3b/uboot.config` |
-| `BR2_PACKAGE_HOST_UBOOT_TOOLS_BOOT_SCRIPT_SOURCE` | `.../board/hardkernel/odroid-m1s/uboot-boot.ush` | `.../board/orangepi/orangepi3b/uboot-boot.ush` |
+| `BR2_TARGET_UBOOT_CONFIG_FRAGMENT_FILES` | `.../board/hardkernel/odroid-m1s/uboot.config` | `.../board/rockchips/rk3566_orangepi3b/uboot.config` |
+| `BR2_PACKAGE_HOST_UBOOT_TOOLS_BOOT_SCRIPT_SOURCE` | `.../board/hardkernel/odroid-m1s/uboot-boot.ush` | `.../board/rockchips/rk3566_orangepi3b/uboot-boot.ush` |
 | `BR2_PACKAGE_HASSIO_MACHINE` | `odroid-m1` | `odroid-m1`（复用，见 1.2 节） |
 | `BR2_PACKAGE_OS_AGENT_BOARD` | `OdroidM1S` | `OrangePi3B` |
 
@@ -195,7 +195,7 @@ mkdir -p buildroot-external/board/orangepi/orangepi3b/patches
   "id": "orangepi3b",
   "defconfig": "orangepi3b",
   "architecture": "aarch64",
-  "label": "board/orangepi"
+  "label": "board/rockchips"
 }
 ```
 
@@ -223,12 +223,12 @@ make orangepi3b
 **错误信息**：
 ```
 package/pkg-generic.mk:247: *** BR2_GLOBAL_PATCH_DIR contains nonexistent directory
-/build/buildroot-external/board/orangepi/orangepi3b/patches.  Stop.
+/build/buildroot-external/board/rockchips/rk3566_orangepi3b/patches.  Stop.
 ```
 
-**原因**：defconfig 中 `BR2_GLOBAL_PATCH_DIR` 引用了 `board/orangepi/orangepi3b/patches`，Buildroot 要求该目录必须存在，即使为空。
+**原因**：defconfig 中 `BR2_GLOBAL_PATCH_DIR` 引用了 `board/rockchips/rk3566_orangepi3b/patches`，Buildroot 要求该目录必须存在，即使为空。
 
-**解决**：创建空目录 `mkdir -p buildroot-external/board/orangepi/orangepi3b/patches`。
+**解决**：创建空目录 `mkdir -p buildroot-external/board/rockchips/rk3566_orangepi3b/patches`。
 
 ### 3.2 宿主机与容器 output 目录不兼容
 

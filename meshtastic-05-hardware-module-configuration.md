@@ -143,7 +143,7 @@ systemctl restart meshtasticd
 
 ### 方法 3：在 Buildroot 中预配置
 
-修改 `buildroot-external/board/orangepi/orangepi3b/rootfs-overlay/etc/meshtasticd/config.yaml`，然后重新编译镜像。
+修改 `buildroot-external/board/rockchips/rk3566_orangepi3b/rootfs-overlay/etc/meshtasticd/config.yaml`，然后重新编译镜像。
 
 ---
 

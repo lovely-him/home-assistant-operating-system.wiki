@@ -96,7 +96,7 @@ BR2_ROOTFS_OVERLAY="$(BR2_EXTERNAL_HASSOS_PATH)/rootfs-overlay"
 ```kconfig
 BR2_ROOTFS_POST_BUILD_SCRIPT="$(BR2_EXTERNAL_HASSOS_PATH)/scripts/post-build.sh"
 BR2_ROOTFS_POST_IMAGE_SCRIPT="$(BR2_EXTERNAL_HASSOS_PATH)/scripts/post-image.sh"
-BR2_ROOTFS_POST_SCRIPT_ARGS="$(BR2_EXTERNAL_HASSOS_PATH)/board/radxa/rock3c $(BR2_EXTERNAL_HASSOS_PATH)/board/radxa/rock3c/hassos-hook.sh"
+BR2_ROOTFS_POST_SCRIPT_ARGS="$(BR2_EXTERNAL_HASSOS_PATH)/board/rockchips/rk3566_rock3c $(BR2_EXTERNAL_HASSOS_PATH)/board/rockchips/rk3566_rock3c/hassos-hook.sh"
 ```
 
 | 选项 | 含义 |
@@ -121,7 +121,7 @@ BR2_LINUX_KERNEL_CONFIG_FRAGMENT_FILES="$(BR2_EXTERNAL_HASSOS_PATH)/kernel/v6.12
   $(BR2_EXTERNAL_HASSOS_PATH)/kernel/v6.12.y/docker.config \
   $(BR2_EXTERNAL_HASSOS_PATH)/kernel/v6.12.y/device-support.config \
   $(BR2_EXTERNAL_HASSOS_PATH)/kernel/v6.12.y/device-support-wireless.config \
-  $(BR2_EXTERNAL_HASSOS_PATH)/board/radxa/rock3c/kernel.config"
+  $(BR2_EXTERNAL_HASSOS_PATH)/board/rockchips/rk3566_rock3c/kernel.config"
 BR2_LINUX_KERNEL_LZ4=y
 BR2_LINUX_KERNEL_DTS_SUPPORT=y
 BR2_LINUX_KERNEL_INTREE_DTS_NAME="rockchip/rk3566-rock-3c"
@@ -399,7 +399,7 @@ BR2_PACKAGE_HOST_MTOOLS=y
 BR2_PACKAGE_HOST_RAUC=y
 BR2_PACKAGE_HOST_UBOOT_TOOLS=y
 BR2_PACKAGE_HOST_UBOOT_TOOLS_BOOT_SCRIPT=y
-BR2_PACKAGE_HOST_UBOOT_TOOLS_BOOT_SCRIPT_SOURCE="$(BR2_EXTERNAL_HASSOS_PATH)/board/radxa/rock3c/uboot-boot.ush"
+BR2_PACKAGE_HOST_UBOOT_TOOLS_BOOT_SCRIPT_SOURCE="$(BR2_EXTERNAL_HASSOS_PATH)/board/rockchips/rk3566_rock3c/uboot-boot.ush"
 ```
 
 `HOST_` 前缀表示这些工具在**开发机**（而非目标系统）上运行，用于生成最终镜像：
@@ -413,7 +413,7 @@ BR2_PACKAGE_HOST_UBOOT_TOOLS_BOOT_SCRIPT_SOURCE="$(BR2_EXTERNAL_HASSOS_PATH)/boa
 | `HOST_MTOOLS` | FAT 分区文件操作（向 boot.vfat 写入 boot.scr 等）|
 | `HOST_RAUC` | 在主机签名打包 `.raucb` OTA bundle |
 | `HOST_UBOOT_TOOLS_BOOT_SCRIPT` | 将 `.ush` 脚本编译为 U-Boot 可执行的 `boot.scr` 二进制格式 |
-| `BOOT_SCRIPT_SOURCE` | 指定 `.ush` 脚本源文件路径（`board/radxa/rock3c/uboot-boot.ush`，详见第05章）|
+| `BOOT_SCRIPT_SOURCE` | 指定 `.ush` 脚本源文件路径（`board/rockchips/rk3566_rock3c/uboot-boot.ush`，详见第05章）|
 
 ---
 

@@ -115,13 +115,13 @@ Buildroot 在构建 U-Boot 之前，会先构建 `rockchip-blobs` 包获得 ATF 
 
 BootROM 要求引导代码在存储介质的 **32KB 偏移**处，这是 Rockchip 的硬件规定。
 
-`board/radxa/rock3c/` 中有两个配置文件精确定义了 SPL 在磁盘镜像中的位置：
+`board/rockchips/rk3566_rock3c/` 中有两个配置文件精确定义了 SPL 在磁盘镜像中的位置：
 
 ### 4.1 `image-spl-spl.cfg` — 定义 `spl.img` 的内容
 
 ```
 image spl.img {
-    size = ${BOOT_SPL_SIZE}          # = 16MB（来自 board/radxa/rock3c/meta）
+    size = ${BOOT_SPL_SIZE}          # = 16MB（来自 board/rockchips/rk3566_rock3c/meta）
 
     hdimage {
         partition-table-type = "none"  # spl.img 内部没有分区表
@@ -183,7 +183,7 @@ partition uboot {
   TPL 初始化 LPDDR4 → SPL 加载 ATF+U-Boot → ...（见第2节流程图）
 ```
 
-`BOOT_SPL_SIZE=16M` 和 `BOOT_SPL=true` 这两个参数来自 `board/radxa/rock3c/meta`，告诉构建脚本这块板使用 SPL 启动方式，需要生成 16MB 的 SPL 分区。
+`BOOT_SPL_SIZE=16M` 和 `BOOT_SPL=true` 这两个参数来自 `board/rockchips/rk3566_rock3c/meta`，告诉构建脚本这块板使用 SPL 启动方式，需要生成 16MB 的 SPL 分区。
 
 ---
 

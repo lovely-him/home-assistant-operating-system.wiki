@@ -120,7 +120,7 @@ Home Assistant supervised-installer 官方文档明确说明：`qemuarm-64` 是 
 
 ## 6. 需改动的文件清单（如切换到替代方案）
 
-1. `buildroot-external/board/orangepi/orangepi3b/meta` — `SUPERVISOR_MACHINE=orangepi3b` 改为 `SUPERVISOR_MACHINE=qemuarm-64`
+1. `buildroot-external/board/rockchips/rk3566_orangepi3b/meta` — `SUPERVISOR_MACHINE=orangepi3b` 改为 `SUPERVISOR_MACHINE=qemuarm-64`
 2. `buildroot-external/rootfs-overlay/usr/sbin/hassos-supervisor:16` — 还原为 `ghcr.io/home-assistant/`
 3. `buildroot-external/rootfs-overlay/usr/sbin/hassos-supervisor:51` — 还原为 `version.home-assistant.io`（或保留自定义版本服务器）
 4. `buildroot-external/package/hassio/dind-import-containers.sh:23` — 还原为 `ghcr.io/home-assistant/`

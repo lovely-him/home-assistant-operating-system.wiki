@@ -12,7 +12,7 @@ Buildroot 在构建末期提供了两个钩子点，通过 defconfig 中的配�
 # rock3c_defconfig 中的配置（第三章已列出）
 BR2_ROOTFS_POST_BUILD_SCRIPT="${BR2_EXTERNAL_HASSOS_PATH}/scripts/post-build.sh"
 BR2_ROOTFS_POST_IMAGE_SCRIPT="${BR2_EXTERNAL_HASSOS_PATH}/scripts/post-image.sh"
-BR2_ROOTFS_POST_SCRIPT_ARGS="${BR2_EXTERNAL_HASSOS_PATH}/board/radxa/rock3c ${BR2_EXTERNAL_HASSOS_PATH}/board/radxa/rock3c/hassos-hook.sh"
+BR2_ROOTFS_POST_SCRIPT_ARGS="${BR2_EXTERNAL_HASSOS_PATH}/board/rockchips/rk3566_rock3c ${BR2_EXTERNAL_HASSOS_PATH}/board/rockchips/rk3566_rock3c/hassos-hook.sh"
 ```
 
 两个脚本的**触发时机**不同：
@@ -39,7 +39,7 @@ buildroot-external/scripts/
 ├── name.sh               ← 命名和路径函数（两者都 source）
 └── rauc.sh               ← RAUC 签名配置（post-build.sh source）
 
-buildroot-external/board/radxa/rock3c/
+buildroot-external/board/rockchips/rk3566_rock3c/
 └── hassos-hook.sh        ← 板级钩子（post-image.sh 运行时 source）
 ```
 
@@ -53,8 +53,8 @@ Buildroot 调用方式：
 ```bash
 ${BR2_EXTERNAL_HASSOS_PATH}/scripts/post-build.sh \
     "${TARGET_DIR}" \
-    "${BR2_EXTERNAL_HASSOS_PATH}/board/radxa/rock3c" \
-    "${BR2_EXTERNAL_HASSOS_PATH}/board/radxa/rock3c/hassos-hook.sh"
+    "${BR2_EXTERNAL_HASSOS_PATH}/board/rockchips/rk3566_rock3c" \
+    "${BR2_EXTERNAL_HASSOS_PATH}/board/rockchips/rk3566_rock3c/hassos-hook.sh"
 ```
 
 ### 9.3.1 环境初始化
@@ -341,8 +341,8 @@ function hassos_pre_image() {
 |---|---|---|
 | `boot.scr` | `output/images/`（由 mkimage 生成） | U-Boot 引导脚本二进制 |
 | `rk3566-rock-3c.dtb` | `output/images/`（内核编译产物） | 设备树二进制 |
-| `haos-config.txt` | `board/radxa/rock3c/boot-env.txt`（空文件） | 用户 U-Boot 配置覆盖区 |
-| `cmdline.txt` | `board/radxa/rock3c/cmdline.txt` | 内核命令行参数 |
+| `haos-config.txt` | `board/rockchips/rk3566_rock3c/boot-env.txt`（空文件） | 用户 U-Boot 配置覆盖区 |
+| `cmdline.txt` | `board/rockchips/rk3566_rock3c/cmdline.txt` | 内核命令行参数 |
 
 `boot-env.txt` 是空文件，但在用户端可以通过串口进入 U-Boot 将自定义内核参数写入此文件（U-Boot 脚本中有 `fatload ... haos-config.txt; env import` 逻辑，详见第五章）。
 
@@ -380,7 +380,7 @@ buildroot-external/meta
         └─→ DEPLOYMENT="production"
                 └─→ install_rauc_certs() → 使用 rel-ca.pem
 
-board/radxa/rock3c/meta
+board/rockchips/rk3566_rock3c/meta
   └─ BOARD_ID=rock3c, BOARD_NAME="Radxa ROCK 3C", BOOT_SPL=true,
      BOOT_SPL_SIZE=16M, BOOT_ENV_SIZE=0x8000, DISK_SIZE=3G,
      SUPERVISOR_MACHINE=qemuarm-64

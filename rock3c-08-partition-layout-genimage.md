@@ -167,7 +167,7 @@ genimage 的 `.cfg` 文件中用 `${VAR}` 引用这些环境变量，例如 `siz
 ### 8.7.1 SPL 区域（非 GPT 分区）
 
 ```
-# buildroot-external/board/radxa/rock3c/image-spl-spl.cfg
+# buildroot-external/board/rockchips/rk3566_rock3c/image-spl-spl.cfg
 image spl.img {
     size = ${BOOT_SPL_SIZE}       # 16MB
     hdimage {
@@ -184,7 +184,7 @@ image spl.img {
 **32KB 偏移的原因**：RK3566 BootROM 硬件规范要求 SPL 从 eMMC/SD 卡的 64 扇区（= 32KB）处开始读取。前 32KB 保留给 GPT/MBR 和 BootROM 参数块（IDBLOCK）。
 
 ```
-# buildroot-external/board/radxa/rock3c/partition-spl-spl.cfg
+# buildroot-external/board/rockchips/rk3566_rock3c/partition-spl-spl.cfg
 partition spl {
     size = ${BOOT_SPL_SIZE}      # 16MB
     image = "spl.img"
@@ -381,7 +381,7 @@ genimage 调用中的关键参数：
 
 两个路径以冒号分隔，genimage 依次在这两个目录中查找 `include()` 引用的文件：
 
-1. `${BOARD_DIR}`（= `buildroot-external/board/radxa/rock3c/`）：**板级特有文件优先**
+1. `${BOARD_DIR}`（= `buildroot-external/board/rockchips/rk3566_rock3c/`）：**板级特有文件优先**
    - `image-spl-spl.cfg`（SPL 镜像定义）
    - `partition-spl-spl.cfg`（SPL 分区布局）
    - 如果有板级 `genimage.cfg` 也从这里加载
