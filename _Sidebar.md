@@ -24,6 +24,7 @@
 - [13 USB 接口测试方法](haos-13-usb-interface-testing-methods)
 - [14 Rockchip UART 命名混淆](haos-14-rockchip-uart-naming-confusion)
 - [15 容器镜像预热解决首启慢](haos-15-container-image-prewarm-first-boot)
+- [16 Rockchip 引导固件管理](haos-16-rockchip-blobs-firmware-management)
 
 **OrangePi 3B**
 - [01 HAOS 构建指南](orangepi3b-01-haos-build-guide)
