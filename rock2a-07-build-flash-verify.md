@@ -55,7 +55,7 @@ make: *** No targets. Stop.
 error: initialization of 'int (*)(struct wiphy *, struct wireless_dev *, int *)'
        from incompatible pointer type
 ```
-`cfg80211_ops.get_tx_power` 在 kernel 6.17+ 新增了 `radio_idx, link_id` 参数。  
+`cfg80211_ops.get_tx_power` 在 kernel 6.17+ 新增了 `radio_idx, link_id` 参数。
 **修复**：添加补丁 `0005-fix-usb-get-tx-power-signature-6.18.patch`
 
 ---
@@ -71,7 +71,7 @@ ERROR: modpost: "get_userconfig_txpwr_idx" [aic8800_fdrv.ko] undefined!
 ERROR: modpost: "get_adap_info" [aic8800_fdrv.ko] undefined!
 # ... 共 8 个符号
 ```
-`aic8800_fdrv` 依赖 `aic_load_fw` 导出的符号，但 `aic_load_fw` 未被编译。  
+`aic8800_fdrv` 依赖 `aic_load_fw` 导出的符号，但 `aic_load_fw` 未被编译。
 **修复**：确认 MODULE_SUBDIRS 正确指向父目录后，aic_load_fw 和 aic8800_fdrv 同时编译，符号依赖自动解决。
 
 ---
@@ -85,7 +85,7 @@ ERROR: modpost: "get_adap_info" [aic8800_fdrv.ko] undefined!
 rk_gmac-dwmac ffbe0000.ethernet end0: cannot attach to PHY (error: -ENODEV)
 ```
 
-以太网 PHY（RTL8211F）初始化失败。原因是 DTS 中的 PHY 复位 GPIO 配置在错误位置（在 PHY 节点而非 GMAC 节点），导致 MDIO 总线扫描时 PHY 尚未完成复位。  
+以太网 PHY（RTL8211F）初始化失败。原因是 DTS 中的 PHY 复位 GPIO 配置在错误位置（在 PHY 节点而非 GMAC 节点），导致 MDIO 总线扫描时 PHY 尚未完成复位。
 **修复**：添加内核补丁 `0014`（将复位 GPIO 从 phy@1 移至 gmac1 节点使用 `snps,reset-gpios`）
 
 ---
@@ -94,7 +94,7 @@ rk_gmac-dwmac ffbe0000.ethernet end0: cannot attach to PHY (error: -ENODEV)
 
 **时间**：约 17:54
 
-以太网以太网接口 `end0` 出现，但显示 `NO-CARRIER`（物理未连接，属正常）。  
+以太网以太网接口 `end0` 出现，但显示 `NO-CARRIER`（物理未连接，属正常）。
 说明以太网 PHY 已成功初始化，驱动工作正常。
 
 ---
@@ -235,3 +235,5 @@ HAOS 内通过 HA Settings > System > Network 配置 WiFi，驱动模块 `aic880
 U-Boot 菜单快捷键：上电后 3 秒内按任意键中断启动，进入交互式 U-Boot shell。
 
 内核启动日志从 `earlycon=uart8250,mmio32,0xff9f0000` 开始输出，在 systemd 接管(PID 1)前均通过 earlycon 显示。
+
+> 相关：`haos-15`（容器镜像预热解决首启慢）—— 该问题首次在 rock2a vendor 内核移植验证中发现并解决，方案为 HAOS 通用。

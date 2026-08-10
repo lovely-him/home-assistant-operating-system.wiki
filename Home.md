@@ -19,6 +19,7 @@
 | **KYX T7Y** | RK3326 智能音箱 DDR/Loader 与 eMMC | [kyx-t7y-01 →](kyx-t7y-01-rk3326-ddr-and-loader-generation) |
 | **AIC8800** | AIC8800 WiFi/BT 集成指南 | [aic8800-01 →](aic8800-01-aic8800-wifi-bt-integration) |
 | **Meshtastic** | Meshtastic 集成与 Buildroot 包开发 | [meshtastic-00 →](meshtastic-00-index) |
+| **宿主机 / 通用** | 宿主机环境与通用 Linux 知识（Loop 设备等） | [host-01 →](host-01-loop-device-notes) |
 
 ## 🗂 全部页面
 

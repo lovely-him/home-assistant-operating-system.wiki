@@ -147,3 +147,5 @@ HASSIO_CORE_FULL = n
 或直接删除 `HASSIO_CORE_FULL` 相关的 `ifeq/else/endif` 块，恢复为原版的单一 `HASSIO_CONFIGURE_CMDS`。
 
 重新构建即可。data 分区内容在构建时重新生成，不影响已部署设备的用户数据（已部署设备的 Core 镜像由 Supervisor 管理，与构建时的预装无关）。
+
+> 相关：`haos-15`（容器镜像预热解决首启慢）—— 预装快照在运行时不被 containerd 完全信任的问题及构建期预热方案。

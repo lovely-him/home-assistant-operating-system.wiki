@@ -23,6 +23,7 @@
 - [12 RAUC 在线升级手册](haos-12-rauc-online-upgrade-manual)
 - [13 USB 接口测试方法](haos-13-usb-interface-testing-methods)
 - [14 Rockchip UART 命名混淆](haos-14-rockchip-uart-naming-confusion)
+- [15 容器镜像预热解决首启慢](haos-15-container-image-prewarm-first-boot)
 
 **OrangePi 3B**
 - [01 HAOS 构建指南](orangepi3b-01-haos-build-guide)
@@ -42,6 +43,7 @@
 - [05 设备树](rock2a-05-device-tree)
 - [06 AIC8800 USB](rock2a-06-aic8800-usb)
 - [07 构建烧录验证](rock2a-07-build-flash-verify)
+- [08 vendor 内核(rkr1)移植](rock2a-08-vendor-kernel-rkr1-port)
 
 **Radxa ROCK 3C**
 - [00 总目录](rock3c-00-index)
@@ -96,3 +98,6 @@
 - [03 杂记](meshtastic-03-flickering-doodling-hare)
 - [04 Web 客户端扩展](meshtastic-04-web-client-extension)
 - [05 硬件模块配置](meshtastic-05-hardware-module-configuration)
+
+**宿主机 / 通用**
+- [01 Loop 设备笔记](host-01-loop-device-notes)

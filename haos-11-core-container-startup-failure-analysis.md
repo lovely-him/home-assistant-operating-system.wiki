@@ -395,7 +395,7 @@ docker logs homeassistant 2>&1 | head -50
 **关键日志**:
 ```
 s6-rc: info: service legacy-services successfully started
-2026-03-10 02:42:45.740 ERROR (MainThread) [homeassistant.components.matter] 
+2026-03-10 02:42:45.740 ERROR (MainThread) [homeassistant.components.matter]
   Failed to get the Matter Server app info: Addon core_matter_server does not exist in the store
 ```
 
@@ -899,4 +899,6 @@ Detect a running Home Assistant instance
 | 日期 | 版本 | 变更内容 | 作者 |
 |------|------|---------|------|
 | 2026-03-10 | 1.0 | 初始版本，完整故障诊断流程 | 建豪 |
+
+> 相关：`haos-15`（容器镜像预热解决首启慢）—— 同类 Core 启动问题的构建期根治方案。
 
