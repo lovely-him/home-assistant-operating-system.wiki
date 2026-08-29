@@ -112,6 +112,44 @@ haos_rk3528_tvbox_x88pro13-17.1.img (全盘镜像)
 | 烧录方式 | RKDevTool "升级固件"页面 | RKDevTool "下载镜像"页面 / `rkdeveloptool wl` |
 | 使用场景 | Android 厂家固件 | HAOS、Armbian 等 Linux 发行版 |
 
+#### 如何辨别镜像格式
+
+拿到一个陌生镜像，最快的方法是看文件头：
+
+```bash
+xxd 镜像.img | head -1     # 或 hexdump -C 镜像.img | head
+```
+
+两种格式的头部特征：
+
+| 文件头 | 格式 | 典型文件 |
+|--------|------|---------|
+| `52 4b 46 57`（ASCII 即 `RKFW`） | RK 固件包（RKFW） | `release_update.img` |
+| MBR 引导码（前 512 字节）或 `EFI PART`（GPT 签名，位于偏移 512） | 全盘镜像 | `haos_*.img` |
+
+也可用 `file` 命令辅助判断：
+
+```bash
+file 镜像.img
+# RKFW 固件包: 常显示 "data"（file 不认识 RK 私有格式）
+# 全盘镜像: 可能显示 "DOS/MBR boot sector" 或 GPT 相关描述
+```
+
+> 实践要点：看到 `RKFW` 头 → 按"固件包"对待（用升级类工具烧录）；看到 MBR/GPT → 按"整盘镜像"对待（用整盘烧录工具）。不要用烧整盘的方式烧固件包，反之亦然。
+
+#### 格式由构建系统决定，而非芯片平台
+
+两种格式的差异**不是芯片平台决定的，而是构建系统的输出设计决定的**。同一个 Rockchip 芯片，用不同构建系统编译，会产出不同格式：
+
+| 构建系统 | 打包工具 | 产物格式 | 代表 |
+|---------|---------|---------|------|
+| Buildroot | `genimage`（post-image.sh 调用） | 全盘镜像（MBR/GPT + 各分区） | HAOS、Armbian |
+| Rockchip SDK（自研脚本） | `afptool -pack` + `rkImageMaker` | RKFW 固件包（MiniLoaderAll + 各分区） | Android 厂家固件、RK 官方 SDK |
+
+Buildroot 侧规则定义在 `buildroot-external/genimage/genimage.cfg`（`hdimage` 分区表 + 各分区拼接成一张盘）；RK SDK 侧规则定义在 `device/rockchip/common/scripts/mk-updateimg.sh`（`afptool` 打包分区、`rkImageMaker` 加 RK 头）。
+
+> 因此判断一个构建产物的格式，要看它**用了哪个构建系统**，而不是"它是什么芯片"。
+
 ### 2.2 Loader 文件格式
 
 RKDevTool GUI 和 rkdeveloptool CLI 对 Loader 文件的格式要求不同：
@@ -272,6 +310,23 @@ rkdeveloptool wl 0 haos_rk3528_tvbox_x88pro13-17.1.img
 rkdeveloptool rd
 ```
 
+#### 烧录到 SD 卡（dd / bmaptool）
+
+全盘镜像同样可以直接写入 SD 卡 / 读卡器上的 eMMC（无需设备进入 Maskrom/Loader 模式），适合把镜像做成可插拔启动卡：
+
+```bash
+lsblk                                          # 确认设备名，如 /dev/sdb
+sudo umount /dev/sdb*                          # 先卸载分区
+
+# dd：最通用，整盘逐字节写入
+sudo dd if=haos_rk3528_tvbox_x88pro13-17.1.img of=/dev/sdb bs=4M status=progress conv=fsync
+
+# bmaptool：更快（基于 bmap 索引只写有效块），需镜像带 .bmap 文件
+sudo bmaptool copy haos_rk3528_tvbox_x88pro13-17.1.img /dev/sdb
+```
+
+与 `rkdeveloptool wl`（写入板载 eMMC）的区别：`dd`/`bmaptool` 是**直接操作块设备**（整盘字节复制，要求镜像为全盘格式），不需要设备进入任何下载模式。
+
 ### 3.3 刷回厂家 Android 固件（RKFW 格式）
 
 在 RKDevTool "升级固件"页面：
@@ -280,6 +335,17 @@ rkdeveloptool rd
 3. 等待完成后设备自动重启
 
 如果"升级"失败，先点击"擦除Flash"清空 eMMC，再重新选择固件点击"升级"。
+
+#### upgrade_tool（Linux CLI 烧录 RKFW）
+
+`upgrade_tool` 是 Rockchip 官方的 Linux 命令行刷机工具（对应 RKDevTool GUI 的"升级固件"页），通过 USB 连接、设备进入 Maskrom/Loader 模式后烧录 RKFW 固件包：
+
+```bash
+# 设备进入 Maskrom/Loader 模式（见 3.1 节）
+sudo upgrade_tool uf release_update.img   # uf = update firmware，一键升级
+```
+
+与 RKDevTool GUI 相比：适合脚本化/自动化刷机场景；两者都要求 RKFW 格式，不能用于全盘镜像。
 
 ## 4. 故障排除
 
