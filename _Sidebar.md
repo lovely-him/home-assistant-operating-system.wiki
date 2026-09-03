@@ -25,6 +25,7 @@
 - [14 Rockchip UART 命名混淆](haos-14-rockchip-uart-naming-confusion)
 - [15 容器镜像预热解决首启慢](haos-15-container-image-prewarm-first-boot)
 - [16 Rockchip 引导固件管理](haos-16-rockchip-blobs-firmware-management)
+- [17 SSH 工具集扩展与跨平台文件访问](haos-17-ssh-toolset-and-sftp-access)
 
 **OrangePi 3B**
 - [01 HAOS 构建指南](orangepi3b-01-haos-build-guide)
@@ -80,6 +81,9 @@
 - [00 索引](dfamtb156-00-index)
 - [01 移植总览](dfamtb156-01-porting-overview)
 - [02 源码与资料索引](dfamtb156-02-source-and-reference-index)
+
+**K11C**
+- [01 移植总览与排障笔记](k11c-01-porting-overview-and-troubleshooting)
 
 **KYX T7Y**
 - [01 RK3326 DDR 与 Loader](kyx-t7y-01-rk3326-ddr-and-loader-generation)
