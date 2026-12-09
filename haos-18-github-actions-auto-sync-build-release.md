@@ -97,17 +97,38 @@ ccache 通过 `actions/cache` 保存在 `/mnt/cache/cc`，仅 core 变体负责�
 
 ## 4. 版本号与发布产物
 
-### 4.1 `VERSION_SUFFIX` 的作用
+### 4.1 版本号的来源与约束
 
-`buildroot-external/meta` 中的 `VERSION_SUFFIX="k11c"` 使版本号变为 `18.5.k11c`，同时决定三处产物：
+`buildroot-external/meta` 的 `VERSION_MAJOR` / `VERSION_MINOR` / `VERSION_SUFFIX` 由 `haos_version()` 拼成完整版本号，同时决定三处产物：
 
 | 位置 | 取值 |
 |---|---|
-| 镜像文件名 | `haos_rk3566_k11c-18.5.k11c.img.xz` |
-| RAUC bundle 内的版本字段 | `18.5.k11c` |
-| Git tag / Release tag | `18.5.k11c` |
+| 镜像文件名 | `haos_rk3566_k11c-18.5.img.xz` |
+| RAUC bundle 内的版本字段 | `18.5` |
+| Git tag / Release tag | `18.5` |
 
-上游 `build.yaml` 有一条校验：`meta` 里的版本必须与 tag 完全相同，否则直接失败。早期用 `k11c/18.5` 作 tag 就是撞在这条上——**tag 名不是自由发挥的，它必须等于 meta 拼出的版本号**。
+`VERSION_SUFFIX` **保持为空**，与上游一致。fork 的区分依靠镜像名里的板卡 ID（`rk3566_k11c`）和 Release 标题，不靠版本号——Release 建在自己的 fork 仓库里，tag 命名空间本来就是独立的。
+
+上游 `build.yaml` 有一条校验：`meta` 拼出的版本必须与 tag 完全相同，否则直接失败。所以 tag 不是自由命名的。早期用 `k11c/18.5` 作 tag 撞在这条上，**正确做法是把 tag 改成 `18.5`，而不是给 meta 加后缀**。
+
+#### 为什么不能自定义后缀
+
+曾把 `VERSION_SUFFIX` 设为 `"k11c"` 得到 `18.5.k11c`，格式看着合理，却会破坏 Supervisor：
+
+```
+AwesomeVersionCompareException: Can't compare <unknown 18.5.k11c> and <CalVer 10.2>
+  at supervisor/host/manager.py:134   self.sys_os.version >= AwesomeVersion("10.2")
+```
+
+`/etc/os-release` 的 `VERSION` 由 Supervisor 用 `awesomeversion` 解析。第三段非数字会被判为 `UNKNOWN`，与 `CalVer` 比较时直接抛异常。实测单次开机产生 **377 次**该异常，并伴随 addon 启动失败。
+
+| 版本号 | 识别为 | 可用 |
+|---|---|---|
+| `18.5` / `18.5.1` / `18.6` | CALVER | ✅ |
+| `18.5.1-k11c` | SEMVER | ✅ |
+| `18.5.k11c` / `18.5-k11c` | **UNKNOWN** | ❌ |
+
+结论：版本号要么保持 `MAJOR.MINOR`，要么用 `MAJOR.MINOR.PATCH-后缀`；**不能在 `MINOR` 后面直接接非数字**。
 
 ### 4.2 Release 资产构成
 
@@ -177,7 +198,7 @@ static GOptionEntry entries_install[] = {
 
 ```bash
 cd /mnt/data
-V=18.5.k11c
+V=18.5
 B=https://github.com/<owner>/<repo>/releases/download/$V
 curl -LO $B/haos_rk3566_k11c-$V.raucb
 curl -LO $B/haos-signing-cert.pem
