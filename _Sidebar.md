@@ -26,6 +26,7 @@
 - [15 容器镜像预热解决首启慢](haos-15-container-image-prewarm-first-boot)
 - [16 Rockchip 引导固件管理](haos-16-rockchip-blobs-firmware-management)
 - [17 SSH 工具集扩展与跨平台文件访问](haos-17-ssh-toolset-and-sftp-access)
+- [18 上游自动同步构建与发布流水线](haos-18-github-actions-auto-sync-build-release)
 
 **OrangePi 3B**
 - [01 HAOS 构建指南](orangepi3b-01-haos-build-guide)
